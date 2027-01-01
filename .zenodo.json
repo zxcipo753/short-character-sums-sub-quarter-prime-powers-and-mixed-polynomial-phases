@@ -3,7 +3,9 @@
   "upload_type": "publication",
   "publication_type": "preprint",
   "publication_date": "2027-01-01",
-  "version": "1.0.0",
+  "version": "1.1.0",
+  "license": "cc-by-4.0",
+  "access_right": "open",
   "creators": [
     {
       "name": "Peng, Qian",
@@ -14,24 +16,35 @@
       "orcid": "0009-0008-3096-1669"
     }
   ],
-  "description": "Let q = p^j, with p prime and j >= 3. We prove that every nonprincipal Dirichlet character modulo q has sum of absolute value O(N q^(-eta)) on every interval of length N >= q^(1/4 - delta), with delta = 1/20,000,000,000 and eta = 10^(-23). The implied constant is absolute. For primitive characters modulo p^3 we obtain delta = 1/2,000,000 and eta = 1/30,000,000,000,000.\n\nFor every conductor q > 1, fixed positive integer d, and epsilon > 0, we also obtain a power saving for short sums of a primitive character multiplied by exp(2 pi i P(n)) when N >= q^(1/4 + epsilon). The saving depends only on d and epsilon and is uniform over all real polynomials P of degree at most d.\n\nAt prime cubes and fourth powers we count large values on lifts using a parabola over the prime field and a cubic curve with two coordinates modulo p^2. A seven-dimensional additive cube argument uses the absence of an additive section of reduction modulo p. At greater depths we average over starting residues of progressions. For mixed sums we group translates by integer power sums and control their correlations using contacts of rational functions and differencing at small prime factors.",
+  "contributors": [
+    {
+      "name": "Peng, Qian",
+      "type": "ContactPerson",
+      "orcid": "0009-0009-2486-2485"
+    }
+  ],
+  "notes": "Qian Peng is the sole corresponding author (qianpeng@student.unimelb.edu.au). Manuscript and verification script are under CC BY 4.0; the accompanying Lean 4 archive carries its own MIT License.",
+  "description": "First released on 2027-01-01 (v1 DOI: 10.5281/zenodo.25855085). Version 1.1.0 extends the prime-power estimates to polynomial twists of every fixed degree, improves the admissible length threshold to q^(1/4 - 3*10^(-6)) and the untwisted saving to q^(2*10^(-15)), establishes every length exponent strictly above 14/57 at prime cubes together with a smooth plane-branch contact bound, and attaches the companion Lean 4 archive charsums-prime-powers-lean4.tar.gz covering the numbered results of the manuscript (unnumbered remarks and verify.py remain outside Lean).\n\nFor every prime power q = p^j with j >= 3, we prove a power saving in the conductor for polynomially twisted sums of nonprincipal Dirichlet characters below the fourth-root threshold. For fixed d >= 1 the estimate is uniform in the character modulo q and the coefficients of the twist exp(2*pi*i*P(n)), where P is a real polynomial of degree at most d. Every interval of length N >= q^(1/4 - 3*10^(-6)) is admissible, independently of the degree. Without a twist we save q^(2*10^(-15)) even for induced characters, and at prime cubes a finite-field mean value theorem gives every length exponent strictly above 14/57.\n\nFor arbitrary moduli q > 1 we obtain a power saving for primitive characters with the same polynomial twists on every interval of length N >= q^(1/4 + epsilon), for each fixed epsilon > 0.",
   "keywords": [
     "short character sums",
-    "Burgess bound",
     "Dirichlet characters",
+    "Burgess bound",
     "prime powers",
     "polynomial phases",
     "finite field incidences",
     "p-adic lifting"
   ],
-  "license": "cc-by-4.0",
-  "access_right": "open",
-  "language": "eng",
   "related_identifiers": [
     {
+      "identifier": "10.5281/zenodo.25855085",
+      "relation": "isNewVersionOf",
+      "scheme": "doi"
+    },
+    {
       "identifier": "https://github.com/zxcipo753/short-character-sums-sub-quarter-prime-powers-and-mixed-polynomial-phases",
-      "relation": "isSupplementTo",
-      "scheme": "url"
+      "relation": "isSupplementedBy",
+      "scheme": "url",
+      "resource_type": "software"
     }
   ]
 }

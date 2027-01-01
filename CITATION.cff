@@ -1,8 +1,9 @@
 cff-version: "1.2.0"
 type: software
-message: "Please cite the preprint for the mathematical results and this release for the verification program."
+message: "Please cite the preprint for the mathematical results, the Lean 4 archive for the formalization, and this release for the verification program."
 title: "Short character sums at prime powers and polynomial twists for arbitrary moduli"
-version: "1.0.0"
+version: "1.1.0"
+doi: "10.5281/zenodo.25855084"
 date-released: "2027-01-01"
 authors:
   - family-names: Peng
@@ -32,4 +33,4 @@ preferred-citation:
       given-names: Peiwei
   year: 2027
   month: 1
-  notes: "Preprint, 1 January 2027."
+  notes: "Preprint, first released January 1, 2027 (Zenodo Concept DOI 10.5281/zenodo.25855084)."

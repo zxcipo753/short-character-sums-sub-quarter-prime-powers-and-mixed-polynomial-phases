@@ -1,73 +1,38 @@
 # Short character sums at prime powers and polynomial twists for arbitrary moduli
 
-**Qian Peng and Peiwei Wu** · 2027-01-01  
-Correspondence to [Qian Peng](mailto:qianpeng@student.unimelb.edu.au)
+**Qian Peng and Peiwei Wu** · **v1.1.0** · First released January 1, 2027 ([v1 DOI](https://doi.org/10.5281/zenodo.25855085) · [Concept DOI](https://doi.org/10.5281/zenodo.25855084))  
+Sole corresponding author: [Qian Peng](mailto:qianpeng@student.unimelb.edu.au)
 
-[Manuscript](main.pdf) · [LaTeX source](main.tex) · [Exact checks](verify.py) · [Citation](CITATION.cff)
+[Manuscript](main.pdf) · [LaTeX source](main.tex) · [Exact checks](verify.py) · [Citation](CITATION.cff) · [License](LICENSE)
 
-## Results
+## Summary of results
 
 Write $e(t)=\exp(2\pi i t)$ and extend Dirichlet characters by zero off the units.
 
-**Theorem 1.** Let $q=p^j$ with $p$ prime and $j\ge 3$. Every nonprincipal character modulo $q$ satisfies
+- **Prime powers below the quarter power (Theorem 1, Corollaries 1.1–1.2).** For every prime power $q=p^j$ with $j\ge 3$ and every fixed degree $d\ge 1$, polynomially twisted sums of nonprincipal Dirichlet characters modulo $q$ achieve a power saving on every interval of length $N\ge q^{1/4 - 3\cdot 10^{-6}}$, uniformly in the character and the real degree-$\le d$ phase polynomial $P$. Without a twist the saving is at least $q^{2\cdot 10^{-15}}$ even for induced characters. At prime cubes $q=p^3$, every length exponent strictly above $14/57$ is admissible.
+- **Arbitrary moduli with polynomial twists (Theorem 2).** For every modulus $q>1$, every primitive character modulo $q$, fixed $d\ge 1$, and fixed $\varepsilon>0$, the same twisted sums satisfy a uniform power saving on every interval of length $N\ge q^{1/4+\varepsilon}$.
 
-$$
-\left|\sum_{M<n\le M+N}\chi(n)\right|\ll Nq^{-\eta}
-\qquad (N\ge q^{1/4-\delta}).
-$$
+## Lean 4 formalization
 
-The implied constant is absolute and the estimate holds on every integer interval. The following exponents are admissible.
+The accompanying Zenodo archive `charsums-prime-powers-lean4.tar.gz` formalizes all 24 numbered statements of version 1.1.0 in Lean 4.35.0 against Mathlib via 27 public declarations under `CharSums`, independently checked by `leanchecker`, `leanchecker-paranoid`, and `nanoda_bin` using only the three standard axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
-| Characters | $\delta$ | $\eta$ |
-| --- | --- | --- |
-| Nonprincipal, all $p$ and $j\ge 3$ | $1/(2\cdot 10^{10})$ | $10^{-23}$ |
-| Primitive, $q=p^3$ | $1/2{,}000{,}000$ | $1/30{,}000{,}000{,}000{,}000$ |
+- **Smooth sums.** `Smooth.short_interval` establishes the short reciprocal-sum bound for interval lengths at least $q^{6\rho}$ via a differencing and second-moment unit-selection argument, while `Smooth.all_rational_averages` proves the complete rational averages separately.
+- **Branches.** In `Branches.lean`, `Plane.branches` counts smooth contacts modulo $T^u$ in either affine chart over field extensions.
 
-**Corollary 1.1.** For a primitive character modulo $q=p^3$ with $p$ a sufficiently large odd prime, Vinogradov's argument gives
+Unnumbered remarks remain outside Lean, and no Lean proof depends on `verify.py`.
 
-$$
-\min\{n\ge1:\chi(n)\notin\{0,1\}\}
-\ll q^{1/(4\sqrt{\mathrm e})-1/(4{,}000{,}000\sqrt{\mathrm e})}.
-$$
+## Verification script
 
-Section 8.1 also gives the stronger elementary estimate $O((\log p)^2)$ for this family using the character order.
-
-**Theorem 2.** Fix an integer $d\ge1$ and $\varepsilon>0$. For any modulus $q>1$, any primitive character modulo $q$, and any real polynomial $P$ of degree at most $d$,
-
-$$
-\left|\sum_{M<n\le M+N}\chi(n)e(P(n))\right|
-\ll_{d,\varepsilon} Nq^{-\delta(d,\varepsilon)}
-\qquad (N\ge q^{1/4+\varepsilon}).
-$$
-
-The saving $\delta(d,\varepsilon)>0$ is uniform in the coefficients, the interval location and the factorization of $q$. The primitivity hypothesis matters here. For example, a character induced from modulus $3$ can correlate with $e(n/3)$ on full periods at arbitrarily large powers of $3$.
-
-## Guide to the proofs
-
-- **Sections 2–4** give the contact and spacing estimates, average over progression starts at depths at least five, and reduce the low depths to a count of pairs of digits admitting large values.
-- **Sections 5–8** prove the parabola and lifted cubic energy estimates and complete the conductor reduction. The cubic argument uses seven additive directions to recover third differences from fourth differences. Centering the resulting cubes constrains both a set of lifts and its squares.
-- **Sections 9–12** group the translates by integer power sums and bound their correlations on a common list. Nested congruence classes treat large primes. Differencing with overlapping factors treats the small primes.
-- **Section 13 and Appendix A** explain the limits of the estimates and prove the two complete prime-field sum bounds used in the mixed argument.
-
-## Reproduction
-
-The program uses only the Python 3.8 or later standard library. From this directory, verify the distributed files and run the exact checks with
+Run the standalone Python script offline:
 
 ```sh
-shasum -a 256 -c SHA256SUMS.txt
-python3 -I -B -W error verify.py
+OMP_NUM_THREADS=1 python3 -I -B -W error ./verify.py
 ```
 
-To rebuild the manuscript in a separate directory with Tectonic, run
+## Release files and license
 
-```sh
-build_dir=$(mktemp -d)
-SOURCE_DATE_EPOCH=1798761600 tectonic -X compile main.tex --outdir "$build_dir"
-```
+`main.tex`, `main.pdf`, and `verify.py` are distributed under [CC BY 4.0](LICENSE). The accompanying Lean 4 archive `charsums-prime-powers-lean4.tar.gz` carries its own MIT License. `SHA256SUMS.txt` records digests for the six repository files (`CITATION.cff`, `LICENSE`, `README.md`, `main.pdf`, `main.tex`, and `verify.py`).
 
-The program checks exponent arithmetic, 1,859 logarithm addition identities, 250,224 prime-cube tuple lifts, 241,400 fourth-power lift identities, the signed inclusion determinant $-47{,}775{,}744$ and the lifted square identity on 240,704 four-dimensional cubes. It also tests moment expansions, interval multiplicities, digit refinements, local correlations, changes of period, grouping by integer power sums and examples over quadratic field extensions.
+## Author contributions and use of AI
 
-Of 28 mixed-sum parameter inputs, 12 satisfy $J\le 100{,}000$ and reach the final large-integer checks. The weighted recursion tests include surviving pairs with parent precision $\ell=1$ and child precision $t=2,3$. The 40 root tests include a quartic whose roots modulo $7^6$ occupy four classes modulo 49, two with unit denominator. The filtering tests check deletion and mass bounds in finite examples. The manuscript proves the uniform estimates and limiting arguments.
-
-The manuscript and verification program are licensed under [CC BY 4.0](LICENSE).
-
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript and the Lean 4 formalization scope, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, Lean 4 formalization, verification scripting, and manuscript drafting.

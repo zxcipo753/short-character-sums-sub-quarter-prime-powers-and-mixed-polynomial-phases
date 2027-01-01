@@ -1,0 +1,37 @@
+{
+  "title": "Short character sums at prime powers and polynomial twists for arbitrary moduli",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2027-01-01",
+  "version": "1.0.0",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    }
+  ],
+  "description": "Let q = p^j, with p prime and j >= 3. We prove that every nonprincipal Dirichlet character modulo q has sum of absolute value O(N q^(-eta)) on every interval of length N >= q^(1/4 - delta), with delta = 1/20,000,000,000 and eta = 10^(-23). The implied constant is absolute. For primitive characters modulo p^3 we obtain delta = 1/2,000,000 and eta = 1/30,000,000,000,000.\n\nFor every conductor q > 1, fixed positive integer d, and epsilon > 0, we also obtain a power saving for short sums of a primitive character multiplied by exp(2 pi i P(n)) when N >= q^(1/4 + epsilon). The saving depends only on d and epsilon and is uniform over all real polynomials P of degree at most d.\n\nAt prime cubes and fourth powers we count large values on lifts using a parabola over the prime field and a cubic curve with two coordinates modulo p^2. A seven-dimensional additive cube argument uses the absence of an additive section of reduction modulo p. At greater depths we average over starting residues of progressions. For mixed sums we group translates by integer power sums and control their correlations using contacts of rational functions and differencing at small prime factors.",
+  "keywords": [
+    "short character sums",
+    "Burgess bound",
+    "Dirichlet characters",
+    "prime powers",
+    "polynomial phases",
+    "finite field incidences",
+    "p-adic lifting"
+  ],
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "language": "eng",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/zxcipo753/short-character-sums-sub-quarter-prime-powers-and-mixed-polynomial-phases",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}

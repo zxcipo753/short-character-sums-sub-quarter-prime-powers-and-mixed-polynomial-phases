@@ -1,0 +1,35 @@
+cff-version: "1.2.0"
+type: software
+message: "Please cite the preprint for the mathematical results and this release for the verification program."
+title: "Short character sums at prime powers and polynomial twists for arbitrary moduli"
+version: "1.0.0"
+date-released: "2027-01-01"
+authors:
+  - family-names: Peng
+    given-names: Qian
+    email: qianpeng@student.unimelb.edu.au
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+  - family-names: Wu
+    given-names: Peiwei
+    orcid: "https://orcid.org/0009-0008-3096-1669"
+repository-code: "https://github.com/zxcipo753/short-character-sums-sub-quarter-prime-powers-and-mixed-polynomial-phases"
+license: CC-BY-4.0
+keywords:
+  - short character sums
+  - Dirichlet characters
+  - Burgess bound
+  - prime powers
+  - polynomial phases
+  - finite field incidences
+  - p-adic lifting
+preferred-citation:
+  type: unpublished
+  title: "Short character sums at prime powers and polynomial twists for arbitrary moduli"
+  authors:
+    - family-names: Peng
+      given-names: Qian
+    - family-names: Wu
+      given-names: Peiwei
+  year: 2027
+  month: 1
+  notes: "Preprint, 1 January 2027."

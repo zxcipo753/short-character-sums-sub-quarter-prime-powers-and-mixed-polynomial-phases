@@ -1,0 +1,2745 @@
+\documentclass[11pt,a4paper,twoside]{article}
+\usepackage[width=156mm,hmarginratio=1:1,top=26mm,bottom=27mm,headheight=14pt,headsep=6mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks,bookmarksnumbered=true,bookmarksdepth=2]{hyperref}
+\hypersetup{
+  pdftitle={Short character sums at prime powers and polynomial twists for arbitrary moduli},
+  pdfauthor={Qian Peng and Peiwei Wu},
+  pdfsubject={Analytic number theory},
+  pdfkeywords={Dirichlet characters, Burgess bound, prime powers, polynomial phases, finite fields}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}[theorem]
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\bt}{\mathbf t}
+\newcommand{\bb}{\mathbf b}
+\newcommand{\G}{\mathcal G}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\sect}[1]{\S\ref{sec:#1}}
+\newcommand{\eqn}[1]{\eqref{eq:#1}}
+\newcommand{\subhead}[1]{\par\medskip\noindent\textbf{#1.}\enspace\ignorespaces}
+\DeclareMathOperator{\Real}{Re}
+\setlength{\emergencystretch}{2em}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\setlength{\parindent}{1.4em}
+\setlength{\skip\footins}{16pt plus 2pt minus 2pt}
+\clubpenalty=9000
+\widowpenalty=9000
+\displaywidowpenalty=9000
+\raggedbottom
+\makeatletter
+\def\ps@paper{\let\@oddfoot\@empty\let\@evenfoot\@empty
+  \def\@evenhead{\small\thepage\hfil Qian Peng and Peiwei Wu\hfil\phantom{\thepage}}
+  \def\@oddhead{\small\phantom{\thepage}\hfil Short character sums and the quarter power\hfil\thepage}}
+\makeatother
+\pagestyle{paper}
+
+\title{\LARGE Short character sums at prime powers\\[3pt]
+and polynomial twists for arbitrary moduli}
+\author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.} \and Peiwei Wu}
+\date{2027-01-01}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For \(q=p^j\) with \(p\) prime and \(j\ge3\), every nonprincipal
+Dirichlet character has sum \(O(Nq^{-10^{-23}})\) on every interval
+of length \(N\ge q^{1/4-1/(2\cdot10^{10})}\), uniformly in \(p,j\).
+We give stronger exponents for primitive characters modulo \(p^3\).
+At depths three and four we count pairs of initial digits admitting
+a large translated sum. The required moments reduce to point-line
+incidences over \(\Fp\) and to additive relations on a lifted cubic.
+A seven-dimensional cube argument shows that excessive energy on
+the lifted cubic would force an additive section of reduction modulo \(p\).
+At greater depths we average over the starting residues of progressions.
+For every conductor \(q>1\) we also prove a power saving on intervals
+of length \(N\ge q^{1/4+\varepsilon}\) for primitive characters
+twisted by arbitrary real polynomial phases of fixed degree.
+Both proofs use contacts of rational functions over prime fields.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+This paper studies cancellation in short character sums around the
+quarter-power threshold \(N=q^{1/4}\), both for untwisted sums at
+prime-power moduli \(q=p^j\) (\(j\ge3\)) and for sums twisted by
+arbitrary real polynomial phases at general conductors \(q>1\).
+
+Extend characters by zero off the units. Write \(e(t)=\exp(2\pi i t)\),
+\(e_s(t)=e(t/s)\), and interpret a fraction with unit denominator in
+a residue ring by modular inversion. Set
+\[
+ S_\chi(M,N;P)=\sum_{M<n\le M+N}\chi(n)e(P(n)),\qquad
+ S_\chi(M,N)=S_\chi(M,N;0).
+\]
+
+\begin{theorem}[Prime powers]\label{thm:power}
+Let \(p\) be any prime, \(j\ge3\) an integer and \(q=p^j\).
+For every nonprincipal Dirichlet character \(\chi\) modulo \(q\)
+and integers \(M,N\) we have
+\begin{equation}\label{eq:main}
+ |S_\chi(M,N)|\ll N q^{-\eta}
+ \qquad\bigl(N\ge q^{1/4-\delta}\bigr),\qquad
+ \delta=\frac1{2\cdot10^{10}},\quad \eta=10^{-23}.
+\end{equation}
+The implied constant is absolute. For \(j=3\) and \(\chi\) primitive
+one can replace \((\delta,\eta)\) by
+\[
+ (\delta_3,\eta_3)=
+ \left(\frac1{2\,000\,000},\frac1{30\,000\,000\,000\,000}\right).
+\]
+\end{theorem}
+
+\begin{corollary}[Least nonresidue at a prime cube]\label{cor:least}
+Let \(q=p^3\) with \(p\) a sufficiently large odd prime and let
+\(\chi\) be primitive modulo \(q\). Then
+\[
+ \min\{n\ge1:\chi(n)\notin\{0,1\}\}
+ \ll q^{1/(4\sqrt{\mathrm e})-\delta_3/(2\sqrt{\mathrm e})}.
+\]
+\end{corollary}
+
+\begin{theorem}[Polynomial phases]\label{thm:mixed}
+For each integer \(d\ge1\) and each \(\varepsilon>0\) there exists
+\(\delta(d,\varepsilon)>0\) such that for every modulus \(q>1\),
+every primitive Dirichlet character \(\chi\) modulo \(q\), every
+\(P\in\mathbb R[X]\) of degree at most \(d\), and all real \(M,N\),
+\begin{equation}\label{eq:mixed}
+ |S_\chi(M,N;P)|\ll_{d,\varepsilon} Nq^{-\delta(d,\varepsilon)}
+ \qquad\bigl(N\ge q^{1/4+\varepsilon}\bigr).
+\end{equation}
+The estimate is uniform in the coefficients of \(P\).
+\end{theorem}
+
+The distinction between modulus and conductor matters. At a prime
+power an induced nonprincipal character has the same support as the
+primitive character inducing it. For polynomial twists a fixed
+small conductor precludes a saving in the modulus at this level of
+generality. For example, induce the nontrivial character modulo \(3\)
+to \(3^j\) and take \(P(n)=n/3\). Over a full period the mean has
+modulus \(1/\sqrt3\). In Theorem~\ref{thm:power} the exclusion of
+the principal character is necessary even on a full period.
+
+Both results are unconditional. We include proofs of the incidence
+bound and the two prime-field character sum estimates used below.
+The very large fixed moments make the estimates asymptotic.
+
+\subsection{The fourth root in earlier work}
+
+In a standard form of the Burgess estimate
+\cite{B62a,B62,B63,Bpower,B86} (see also~\cite[Theorem~12.6]{IK}), for primitive \(\chi\) and
+\(1\le N\le q\),
+\[
+ |S_\chi(M,N)|\ll_{r,\xi}
+        N^{1-1/r}q^{(r+1)/(4r^2)+\xi}\qquad(\xi>0).
+\]
+One can take every integer \(r\ge2\) for cubefree \(q\), and \(r=2,3\)
+in general. The length exponent, apart from the arbitrarily small
+loss, is \(1/4+1/(4r)\). Letting \(r\) grow brings this threshold
+down to \(1/4\) from above. For the least nonresidue Vinogradov's
+smooth-number argument divides the limiting exponent by
+\(\sqrt{\mathrm e}\). See Burgess~\cite{B57} for the quadratic
+case. We give the prime-cube deduction and explain the stronger
+elementary consequence of primitivity in \sect{least}.
+
+The expansion of Postnikov~\cite{Post} turns a character into a
+polynomial phase on a suitable progression. Gallagher~\cite{Gal}
+used this method for prime-power moduli and Iwaniec~\cite{Iw}
+treated moduli with small radical. For fixed \(p\) the cost of
+a progression of step divisible by \(p\) is mild as \(j\) grows.
+At \(j=3,4\) the intervals at the lower end of~\eqn{main} contain
+at most one term of each such progression. A related distinction
+concerns factors depending on the prime. Mili\'cevi\'c~\cite[Theorem~1]{Mil}
+obtains a sub-Weyl estimate for \(L(1/2,\chi)\) at \(q=p^j\)
+of the form \(p^r q^\theta\) for suitable \(\theta<1/6\).
+A fixed power of \(p\) can be absorbed into \(q^\xi\) at sufficient
+depth. Such a central-value estimate gives no uniform short-interval
+bound of the form~\eqn{main} at \(j=3,4\).
+
+There is already a uniform theory at large depth, even with real
+polynomial twists. In the notation \(q^\flat=\prod_{p\mid q}p\),
+\(\Gamma=\max_{p\mid q}v_p(q)\), Banks and Shparlinski
+\cite[Theorem~2.1]{BS} treat
+\[
+ \min_{p\mid q}v_p(q)\ge0.7\Gamma,\qquad
+ \Gamma\ge\Gamma_0,\qquad (q^\flat)^{\Gamma_0}\le N\le q .
+\]
+For primitive characters and \(\deg P\le C\varrho\), where
+\(\varrho=\log q/\log N\), they obtain
+\(O_C(N^{1-\xi_0/\varrho^2})\), with \(\Gamma_0,\xi_0>0\) depending
+on \(C\). This gives cancellation well below the quarter power at
+sufficient depth. Our first theorem gives one pair of exponents
+all the way down to depth three. Its proof for \(j\ge5\) uses
+polynomials of degree at most seven.
+
+For composite moduli Chang~\cite{Chang} treats polynomial twists
+at squarefree moduli and uses the sizes of the prime factors in more
+general estimates. Kerr~\cite{KerrMix} proves bounds for mixed sums
+with real polynomial twists at squarefree conductors, while
+Kerr~\cite{Kerr} relates higher moments to congruences between sums
+of reciprocals. The \(q\)-analogue of van der Corput differencing
+originating with Heath-Brown~\cite{HB78} and
+Graham and Ringrose~\cite{GR90}, together with Enflo's
+polynomial-removal idea discussed by Heath-Brown and
+Pierce~\cite[pp.~2--3]{HP}, also motivates differencing across
+repeated prime factors. Cochrane, Granville and
+Zheng~\cite[Theorem~1]{CGZ} treat rational functions in both
+characters, with an additive phase modulo \(q\) and smoothness
+hypotheses on the modulus. For prime modulus, Heath-Brown and
+Pierce~\cite{HP} give quantitative bounds for short mixed character
+sums. Pierce and Xu~\cite{PX} treat multiplicative characters of
+forms over a prime field, and Pierce~\cite{Pmix} treats the mixed
+case for forms. In the one-variable problem with character argument
+\(n\), Theorem~\ref{thm:mixed} allows every modulus, including
+arbitrary repeated prime factors. Neither primality nor cubefreeness
+is required. The phase has fixed degree and its coefficients
+may depend on \(M,N,q\).
+
+\subsection{Recent comparisons}
+
+Li~\cite[Theorem~1.1]{Li} obtains \(O(Nq^{-c\varepsilon^2})\) for
+the untwisted sum of a nonprincipal character modulo \(q\) of
+conductor \(f\), uniformly in \(M\) for
+\(N\ge f^{1/4}q^\varepsilon\), \(0<\varepsilon\le1\). For induced
+characters this threshold can be below \(q^{1/4}\). At full conductor
+it stays above the fourth root. At the proof level, Li's
+Lemma~3.2 already yields the prime-cube deletion estimate up to a
+logarithmic factor, his Lemma~2.1 and equation~(4) can be adapted via
+a suitable choice of shifts to treat large prime-power depths, and
+taking extra differences in his repeated-prime-factor scheme gives an
+alternative route to fixed-degree polynomial twists; for the spacing
+estimate Li cites the remark on p.~370 of Friedlander and
+Iwaniec~\cite{FI93}, and for an earlier prime-cube eighth-moment
+calculation (whose term \(p^2 V^7\) costs \(p^2/V\) once \(N<p\)) he
+notes Meng~\cite[Theorem~2 and~\S4]{Meng}. Whereas Li's
+Proposition~4.2 excludes base classes, we filter individual tuples at
+each base using contacts of all fixed orders. The decisive new input
+at small depths \(j=3,4\) is retaining the lift oscillations together
+with the parabola and lifted-cubic energy bounds in
+Theorem~\ref{thm:power}, while in Theorem~\ref{thm:mixed} our uniform
+tuple lists, precision-gain recursion and smooth reciprocal-sum
+treatment furnish a distinct proof simultaneous in the factorization,
+interval and real coefficients.
+
+For initial sums at sufficiently large primes \(q\), Dong
+\cite[Theorem~8 and \S11.3]{Dong} obtains
+\[
+ |S_\chi(0,x)|\le \varepsilon x,\qquad x\ge q^{1/4-\delta(\varepsilon)},
+ \qquad \delta(\varepsilon)=c_*\varepsilon/\log(\mathrm e/\varepsilon)
+\]
+for \(0<\varepsilon\le1/2\) and nonprincipal \(\chi\).
+The length range varies with the tolerance, as in earlier work of
+Hildebrand~\cite{Hil}. This gives \(o(x)\) in a range approaching
+the fourth root as the tolerance tends to zero. It gives neither
+\(o(x)\) at a fixed positive displacement nor a power saving there.
+The prime-modulus estimate concerns initial, untwisted sums. Dong's
+\S11.4 separately discusses consequences of Li's estimate for general
+moduli. Shen and Xi~\cite{SX} obtain an asymptotic formula for the
+fourth moment of initial sums over the nonprincipal characters
+modulo a prime, normalized by \(p-1\). Here the individual character
+is fixed throughout the moment argument. None of these preprints
+is used as an input.
+
+\subsection{What to retain in the moment}
+
+Translation by \(ab\) with \((a,q)=1\) introduces
+\(\chi(a)\chi(z+b)\) with \(z=n/a\bmod q\). Raising the average
+over \(b\) to a power \(k\) produces polynomials and rational functions
+\[
+ D_{\bb}(Z)=\prod_{i=1}^k(Z+b_i),\qquad
+ f_{\bb}(Z)=D_{\bb}'(Z)/D_{\bb}(Z)=\sum_{i=1}^k(Z+b_i)^{-1}.
+\]
+At a cube, two products with equal values of \(f_{\bb}\) at a base
+modulo \(p\), but unequal derivatives, have a lift correlation of
+absolute value \(p^{-1/2}\). These pairs alone can cost \(p^{-3/2}\)
+in the normalized moment, hence \(q^{1/2}\) on summing over all
+residues. With at most \(N^2\) translated pairs available, this is
+precisely the fourth-root threshold. We quantify this loss in
+\sect{scope}.
+
+The common tools are the contact and spacing lemmas of \sect{contact}.
+After treating the deeper powers in \sect{progressions}, we show
+in \sect{lifts} that it suffices to count just the first two digits
+of residues giving large sums. Sections~\ref{sec:additive}--\ref{sec:cubic}
+bound the requisite energies. For a cube the frequencies project to
+a parabola. For a fourth power, reducing the entire cubic curve modulo
+\(p\) would lose the saving. We retain two coordinates modulo \(p^2\).
+Section~\ref{sec:finish} concludes the prime-power proof.
+
+Above the fourth root the cost of absolute correlations is affordable.
+In Sections~\ref{sec:mixed}--\ref{sec:smooth} we use this freedom to
+isolate the polynomial phase before estimating correlations. The
+prime-field estimates needed for these sections are proved in
+Appendix~\ref{sec:complete}.
+
+\clearpage
+\section{Contacts of rational functions and interval multiplicities}\label{sec:contact}
+
+Fix positive integers \(h,u\). At a regular point \(x\) of
+\(f\in\Fp(Z)\) write \(J_u f(x)\) for the first \(u\) coefficients
+of \(f(x+T)\) in ascending powers of \(T\). In particular
+\(J_1 f(x)=f(x)\) and \(J_2 f(x)=(f(x),f'(x))\). At a cube we use \(J_2\), and at a fourth power
+we use \(J_3=(f,f',f''/2)\) evaluated at the base. In the mixed
+estimate one new digit can increase the precision by any bounded
+number of digits, so we work with every fixed \(u\). The polynomial method here is related to the method of
+Ellenberg, Solymosi and Zahl~\cite{ESZ} for curve tangencies (which
+applies directly to \(u=2\)) and to Zahl's higher-order tangency
+theorem over \(\mathbb C\) and positive-characteristic conjecture
+\cite[Theorem~3 and Conjecture~14]{Zahl20} (where derivative order
+\(k=u-1\) gives exponent \((k+2)/(k+1)=1+1/u\)). Lemma~\ref{lem:contact}
+establishes the needed rational-graph case over \(\Fp\) under explicit
+size and characteristic bounds, without addressing the general
+plane-curve conjecture.
+
+\begin{lemma}[Contact count]\label{lem:contact}
+Let \(\mathcal F\) consist of \(n\ge1\) distinct rational functions
+over \(\Fp\) of numerator and denominator degrees at most \(h\).
+For each \(x\in\Fp\) and each \(f\) regular there, let \(b(f,x)\)
+count the \emph{other} members regular at \(x\) with the same
+\(u\)-jet. Put \(b(f,x)=0\) at a pole of \(f\). If \(p>2h+u\) and
+\(C_{h,u}n^{1/u}<p\) for a sufficiently large constant \(C_{h,u}\), then
+\begin{equation}\label{eq:contact}
+    \#\{(f,x)\in\mathcal F\times\Fp:b(f,x)>0\}
+                 \ll_{h,u} n^{1+1/u}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix a graded lexicographic order. At \emph{each} deletion step
+choose a fresh monic polynomial \(P(Z,Y_0,\ldots,Y_{u-1})\) of
+least total degree \(D\) vanishing identically under
+\(Y_j=f^{(j)}(Z)\) for every function in the remaining family.
+Here monic means that the leading monomial has coefficient one,
+which we achieve by rescaling. Minimality is always for the current
+family. If there are \(m\) such
+functions, then \(D\ll_{h,u}m^{1/u}\). Indeed, writing \(f=A/B\)
+in lowest terms, the derivatives through order \(u-1\) have common
+denominator \(B^u\) and numerators of degree \(O_{h,u}(1)\). At
+degree at most \(r\) there are \(\binom{r+u+1}{u+1}\) coefficients
+and at most \(O_{h,u}(m(r+1))\) homogeneous linear conditions after
+clearing denominators. Take \(r\) a sufficiently large multiple of
+\(m^{1/u}\), rounded up. In particular \(D<p\).
+
+A polynomial in \(Z\) alone cannot vanish identically under a
+substitution. Take the largest \(i\) for which \(P\) depends on
+\(Y_i\). Then \(P_{Y_i}\ne0\) since \(D<p\). Suppose \(f,g\) have
+contact at \(x\), and let \(s\) be the order of vanishing of \(f-g\)
+there. Clearing denominators gives \(u\le s\le 2h<p\). Thus
+\(f^{(j)}-g^{(j)}\) has order exactly \(s-j\) for \(0\le j\le i\).
+In the difference of the two graph identities for \(P\), the coefficient
+of \((Z-x)^{s-i}\) is the leading coefficient of
+\(f^{(i)}-g^{(i)}\) times \(P_{Y_i}\) at the common lifted point.
+Every lower-index difference and every product of two or more
+differences has larger order. Hence \(P_{Y_i}\) vanishes at that point.
+
+If every remaining function had more than \(C'_{h,u}D\) distinct
+contact abscissae, clearing denominators would give more zeros than
+the degree bound for the restriction of \(P_{Y_i}\) to each graph.
+Its identical vanishing would contradict minimality. Remove one
+function with \(O_{h,u}(D)\) such contacts, then choose the minimizing
+polynomial anew on the smaller family. At a fixed abscissa a jet originally shared
+by \(b\ge2\) functions contributes at each of the first \(b-1\)
+removals from this class. As \(b\le2(b-1)\), the required count is
+at most twice the sum of the removal bounds. Summing \(m^{1/u}\)
+proves~\eqn{contact}.
+\end{proof}
+
+\begin{lemma}[Deletion by sampling]\label{lem:deletion}
+Let \(0<\sigma<1\) be fixed and \(p\) sufficiently large in terms of
+\(h,u,\sigma\). There is no size restriction on \(\mathcal F\).
+For independent uniform \(f\in\mathcal F\) and \(x\in\Fp\),
+\begin{equation}\label{eq:deletion}
+    \Pr\{b(f,x)> n p^{-u+\sigma}\}\ll_{h,u,\sigma}p^{-\sigma/u}.
+\end{equation}
+After deleting these incidences at \(x\), each regular jet class has
+at most \(1+np^{-u+\sigma}\) survivors.
+\end{lemma}
+
+\begin{proof}
+Put \(L=\lfloor p^{u-\sigma}\rfloor\). For \(n\le L\) divide
+\eqn{contact} by \(np\), using \(C_{h,u}L^{1/u}/p\le
+C_{h,u}p^{-\sigma/u}\). Otherwise mark the random member \(f\) and
+sample \(L-1\) other members without replacement, independently of
+\(x\). Given \(f,x\) in the event in~\eqn{deletion}, the conditional
+probability of seeing a partner is at least
+\[
+       1-(1-p^{-u+\sigma})^{L-1}\ge 1-\exp(-1/2).
+\]
+Indeed, each miss increases the proportion of partners remaining.
+Conditional on the unordered sample of \(L\) members the mark is
+uniform among them, so~\eqn{contact} bounds the unconditional
+probability of seeing a partner by \(O_{h,u}(L^{1/u}/p)\).
+This proves~\eqn{deletion}. The last assertion follows by applying
+the test to any one survivor.
+\end{proof}
+
+We will also use the lemma when each function represents a different
+number of tuples of the same weight. Within a group in which these
+numbers differ by a factor at most two, the mean fraction of tuple
+mass deleted is at most twice the probability in~\eqn{deletion}.
+The test always counts distinct rational functions. A class of size
+\(b\) contributes \(b\) incidences to~\eqn{contact} if \(b\ge2\),
+whereas it contains \(b(b-1)\) ordered pairs of distinct functions.
+
+\subsection{Counting translated pairs modulo a divisor}
+
+A deletion made at a base residue should be charged at that modulus.
+A large value may require a different projection of the same pairs.
+Huixi Li~\cite[Lemma~5.2]{Li} gives the following bound for any
+set of denominators coprime to the projected modulus \(V\).
+We include a direct proof to exhibit the uniformity in the interval.
+
+\begin{lemma}[Spacing]\label{lem:spacing}
+Let \(I\) consist of \(H\) consecutive integers, \(1\le A\le H\),
+and \(\mathcal D\subseteq[1,A]\cap\Z\) consist of units modulo \(q\).
+For \(V\mid q\), let \(\nu_V(z)\) count pairs
+\((a,n)\in\mathcal D\times I\) such that \(n\equiv az\pmod V\).
+Then
+\begin{equation}\label{eq:spacing}
+             \sum_{z\bmod V}\nu_V(z)^2\ll (1+AH/V)AH\log(2A).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The square counts solutions of \(a'n-an'\equiv0\bmod V\).
+For fixed \(a,a'\), the left side runs through an interval of
+length at most \(2AH\), containing \(O(1+AH/V)\) possible multiples
+of \(V\). For each right side the steps of the solution lattice in
+\(n,n'\) are \(a/(a,a')\) and \(a'/(a,a')\), so there are at most
+\(1+H(a,a')/\max(a,a')\) solutions. The divisor function \(\tau\)
+satisfies
+\[
+ \sum_{i=1}^j (i,j)/j\le \sum_{e\mid j}1=\tau(j),\qquad
+ \sum_{j\le A}\tau(j)\le A(1+\log A).
+\]
+Summing and using \(A^2\le AH\) proves~\eqn{spacing} independently
+of the position of \(I\).
+\end{proof}
+
+\section{Principal units and progressions at depth at least five}\label{sec:progressions}
+
+We first work at the conductor. For rational \(t\) let \(v_p(t)\)
+denote its \(p\)-adic valuation, with \(v_p(0)=+\infty\). We use
+the following finite form of the logarithm. Its hypotheses specify
+how far into the principal units one must go, including at \(2\).
+
+\begin{lemma}[Truncated logarithm]\label{lem:log}
+Let \(\chi\) be primitive modulo \(p^j\), and suppose \(1\le r<j\),
+\(d\ge1\) satisfy
+\[
+ kr-v_p(k)\ge j\quad(k>d),\qquad
+ (k-1)r-v_p(k)\ge1\quad(2\le k\le d).
+\]
+For some integer \(c\) prime to \(p\) and every integer \(v\),
+\begin{equation*}\tag{L}\label{eq:log}
+ \chi(1+p^r v)=
+ e_{p^j}\left(c\sum_{k=1}^{d}(-1)^{k+1}\frac{p^{rk}v^k}{k}\right).
+\end{equation*}
+Powers of \(p\) are canceled before inverting denominators.
+\end{lemma}
+
+\begin{proof}
+The formal series \(l(X)=\sum_{k\ge1}(-1)^{k+1}X^k/k\)
+satisfies \(l(X+Y+XY)=l(X)+l(Y)\) over the rationals.
+Differentiate in \(X\), using \(l'(X)=1/(1+X)\), then set \(X=0\)
+to determine the constant. Truncate the identity in total degree
+at \(2d\), which retains every term of index at most \(d\).
+On putting \(X=p^rv\), \(Y=p^rw\), all monomials of index
+\(k>d\) vanish modulo \(p^j\), since each has at least \(k\)
+factors of \(p^r\) before division by \(k\).
+
+The finite sum in~\eqn{log}, divided by \(p^r\), now takes
+multiplication to addition modulo \(p^{j-r}\). The difference of its
+values at \(v,w\) is \(v-w\) times a unit congruent to \(1\bmod p\).
+Thus it is a bijection. Every character of the additive cyclic group
+has multiplier \(c\) determined by its value at \(1\). If \(p\mid c\)
+the character is trivial on the kernel of reduction modulo \(p^{j-1}\),
+contrary to primitivity.
+\end{proof}
+
+\begin{proposition}\label{prop:deep}
+For \(q=p^j,\ j\ge5\), every primitive character modulo \(q\)
+satisfies
+\[
+ |S_\chi(M,N)|\ll Nq^{-1/96000}\qquad(N\ge q^{1/4-\delta})
+\]
+with \(\delta\) as in Theorem~\ref{thm:power} and an absolute constant.
+\end{proposition}
+
+A single progression need not give a useful estimate. For instance,
+at \(j=5\) a step \(p\) leaves a quartic phase on about \(p^{1/4-5\delta}\)
+terms, with leading denominator \(p\). But its leading numerator varies
+with the starting residue through a map of bounded multiplicity.
+We choose the step so that its starting residues cover a whole period
+of this numerator.
+
+\begin{proof}
+For \(5\le j<100\) we may assume \(p>100\), since the other moduli
+in this range are bounded. For \(j\ge100\) we allow every prime.
+Choose \(r,d\) by
+\[
+ (r,d)=
+ \begin{cases}
+  \bigl(\lceil j/8\rceil,\lfloor (j-1)/\lceil j/8\rceil\rfloor\bigr)
+       & (5\le j<100),\\
+  \bigl(\lfloor 2j/11\rfloor,5\bigr)& (j\ge100).
+ \end{cases}
+\]
+Writing \(D=j-dr\), we have
+\begin{equation}\label{eq:deepdata}
+ 2\le d\le7,\qquad r\le2j/9,\qquad j/100\le D\le r .
+\end{equation}
+In the first range \(r=1\) up to \(8\), and
+\(r\le(j+7)/8\le2j/9\) thereafter. Here \(1\le D\le r\).
+In the second range \(6r-j\ge j/11-6>3\) and \(D\ge j/11\).
+
+To check Lemma~\ref{lem:log} in the first range, all denominators
+below \(p\) are units, while \(k-v_p(k)\ge p-1\) for \(k\ge p\)
+by \(p^a-a\ge p-1\) for \(a\ge1\). In the second range \(r\ge18\).
+Check \(k=6\) using \(v_p(6)\le1\), then use
+\(kr-v_p(k)\ge k(r-1)+1\ge 7r-6\ge j\) for \(k\ge7\).
+The low indices satisfy the other condition in both ranges.
+
+Let \(H=\lfloor N/p^r\rfloor\). By~\eqn{deepdata},
+\(H\ge q^{1/40}\) for sufficiently large \(q\). In each unit
+residue \(x\bmod p^r\) the interval consists of \(x+p^rt\) for
+\(t\) in an interval of length \(H\) or \(H+1\). Factor out
+\(\chi(x)\) and use \(v=t/x\) in~\eqn{log}. After \(d-1\)
+forward differences with integral steps \(h_1,\ldots,h_{d-1}\)
+the polynomial phase is linear, with coefficient modulo one
+\[
+ \theta_x(\mathbf h)=
+ \frac{(-1)^{d+1}c(d-1)!\,(h_1\cdots h_{d-1})x^{-d}}{p^D}.
+\]
+Indeed the top coefficient is multiplied by \(d!\prod h_i\),
+so the denominator \(d\) cancels even when \(p\mid d\).
+
+Let \(S_x\) be the sum in this progression. With \(\|\cdot\|\)
+denoting distance to the nearest integer, we have
+\begin{equation*}\tag{D}\label{eq:weyl}
+ \left(\frac{|S_x|}{H}\right)^{2^{d-1}}
+ \ll H^{1-d}\sum_{|h_i|\le H}
+       \min\{1,(H\|\theta_x(\mathbf h)\|)^{-1}\}.
+\end{equation*}
+At zero the minimum means \(1\). Squaring a sum and grouping
+pairs by their difference gives sums on intersections of intervals.
+After \(s\) steps the normalized bound is a constant times
+\(H^{-s}\) times the sum of absolute differenced sums divided
+by \(H\). For the next step square, apply Cauchy--Schwarz to at most
+\((2H+1)^s\) step vectors and group pairs once more. Geometric
+summation at the last step gives~\eqn{weyl}. The constants are
+absolute because \(d\le7\).
+
+The proportion of vectors with \(v_p(\prod h_i)\ge D/2\) is
+\(O(p^{-D/(2(d-1))}+H^{-1})\). Indeed one entry must be divisible by
+\(p^{\lceil D/(2(d-1))\rceil}\). For all other vectors the reduced
+denominator of the linear coefficient satisfies
+\[
+ Q_*=p^{D-v_p((d-1)!\prod h_i)}\ge p^{D/6},\qquad Q_*\mid p^r .
+\]
+The factorial is a unit in the first range and costs at most three
+digits in the second, where \(D\ge10\).
+
+On units modulo \(Q_*\) the map \(x\mapsto x^{-d}\) has absolutely
+bounded multiplicities. It suffices to count \(d\)-th roots.
+For \(p\nmid d\) there are at most \(d\) roots modulo \(p\) and
+each lifts uniquely by the binomial expansion. If \(a=v_p(d)>0\),
+then for distinct unit representatives \(x\equiv y\bmod p^{a+1}\)
+we have
+\[
+ (x^d-y^d)/(x-y)\equiv d y^{d-1}\pmod{p^{a+1}}.
+\]
+The quotient has valuation \(a\). Thus modulo \(p^b\) with \(b>a+1\)
+all solutions in this class agree modulo \(p^{b-a}\), giving at most
+\(p^a\) choices. The bound \(p^{2a+1}\) over all classes also works
+when \(b\le a+1\), and is absolute since \(p\mid d\le7\).
+
+Average~\eqn{weyl} over \(x\bmod p^r\), assigning zero to nonunits.
+For each of the remaining step vectors every unit modulo \(Q_*\)
+occurs \(p^r/Q_*\) times before applying the power map. Summing the
+minimum over numerators gives \(O(Q_*^{-1}+\log(2Q_*)/H)\) after
+normalization, by separating zero and using a harmonic sum. Hence
+\[
+ p^{-r}\sum_x(|S_x|/H)^{2^{d-1}}
+ \ll q^{-1/1200}+q^{-1/600}+q^{-1/40}\log(2q)
+ \ll q^{-1/1500}.
+\]
+H\"older's inequality, \(2^{d-1}\le64\) and \(p^rH\le N\)
+give the stated bound.
+\end{proof}
+
+\section{Large sums and the first two digits of a translate}\label{sec:lifts}
+
+For \(j=3,4\) and \(N<p\), dividing the original interval into
+progressions of step \(p\) leaves no room for differencing. We first
+translate the interval and then work on all lifts of each translated
+base. We include \(j=2\) at a longer length for the conductor
+reduction in \sect{finish}.
+
+Let \(u=j-1\), \(B=\lfloor p^\beta\rfloor\), \(k=u/\beta\)
+and \(N_0=\lceil p^\ell\rceil\), with parameters as follows.
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+\(j\)&\(\beta\)&\(k\)&\(\ell\)\\
+\midrule
+\(2\)&\(10^{-6}\)&\(10^6\)&\(7/10\)\\
+\(3\)&\(10^{-6}\)&\(2\cdot10^6\)&\(3/4-3\beta/2\)\\
+\(4\)&\(10^{-10}\)&\(3\cdot10^{10}\)&\(1-2\beta\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+All constants depending on this finite table are absolute. In this
+section \(\chi\) is primitive modulo \(p^j\) and \(p\) is sufficiently
+large. In particular \(p>2k+u\) and \(k\le B<p\).
+
+\subsection{A list for each base residue}
+
+Put \(W(z)=B^{-1}\sum_{b=1}^B\chi(z+b)\). In \(W^k\) give each
+ordered tuple \(\bb\in[1,B]^k\) mass \(B^{-k}\). Discard tuples
+with repetitions, of total mass at most \(\binom{k}{2}/B\).
+Index the others by their underlying subsets. The functions
+\(f_{\bb}\) in \sect{intro} are distinct for distinct subsets by
+their poles. They have degrees bounded by \(k\), and their number
+is \(n=\binom Bk\asymp_k p^u\).
+
+For each \(x\bmod p\) omit poles, where all the corresponding
+character products are zero. Apply Lemma~\ref{lem:deletion} to the
+family of \(n\) functions with \(\sigma=\beta\), testing regular
+members at \(x\). Let \(\G_x\) contain the surviving ordered tuples
+and \(d_x\) be the mass of repetitions and regular deletions. Then
+\begin{equation}\label{eq:basecost}
+ 0\le d_x\le1,\qquad p^{-1}\sum_x d_x\ll p^{-\beta/u},
+ \qquad \text{mass per surviving jet}\ll p^{-u+\beta}.
+\end{equation}
+Indeed a surviving class contains at most \(1+np^{-u+\beta}\)
+subsets, each of mass \(k!/B^k\le1/n\). For \(z=x+pt\) write
+\[
+ T(z)=B^{-k}\sum_{\bb\in\G_x}\prod_i\chi(z+b_i),\qquad
+ |T(z)-W(z)^k|\le d_x,\qquad |T(z)|\le1 .
+\]
+
+\subsection{Fourier transform on the lifts}
+
+Take \(0\le x<p\). On the group
+\(G=\prod_{a=1}^u\Z/p^{j-a}\Z\), place the complex mass
+\(B^{-k}\prod_i\chi(x+b_i)\) of each surviving tuple at the point
+with coordinates
+\[
+ U_a=\frac{(-1)^{a+1}}a\sum_i(x+b_i)^{-a}\pmod{p^{j-a}}
+ \qquad(1\le a\le u).
+\]
+Call the resulting function on \(G\) \(\mu\). The reductions
+\(U_a\bmod p\) are \(f_{\bb}^{(a-1)}(x)/a!\). Thus they determine
+the \(u\)-jet and~\eqn{basecost} gives
+\[
+ \sum_U|\mu(U)|\le1,\qquad
+ \sum_U|\mu(U)|^2\le\|\mu\|_\infty\sum_U|\mu(U)|\ll p^{-u+\beta}.
+\]
+Use the pairing
+\(\langle\lambda,U\rangle=\prod_a e_{p^{j-a}}(\lambda_a U_a)\).
+Lemma~\ref{lem:log} applies with \(r=1,d=u\) for these large primes.
+It gives the exact identity
+\begin{equation}\label{eq:spectrum}
+ T(x+pt)=\widehat\mu(\lambda(t))
+ =\sum_U\mu(U)\langle\lambda(t),U\rangle,\qquad
+ \lambda_a(t)=ct^a\bmod p^{j-a}.
+\end{equation}
+
+For an integer \(s\ge1\) and a finite subset \(F\) of an abelian
+group let \(E_s(F)\) count ordered pairs of ordered \(s\)-tuples
+from \(F\) with the same sum. We use two energy estimates.
+For \(D=\{(y,y^2):y\in A\}\), the energy \(E_3(D)\) is exactly
+the mean value \(J_3(A)\) of Mansfield and Mudgal
+\cite[Theorem~1.3]{MM}. For \(|A|\le\sqrt p\) they obtain the
+stronger bound \(J_3(A)\ll |A|^{35/9}\le p^{2-1/18}\).
+We give an elementary proof of the weaker estimate needed below.
+
+\begin{proposition}[Parabola]\label{prop:parabola}
+If \(D\subseteq\{(y,y^2):y\in\Fp\}\) and \(|D|\le\sqrt p\), then
+\begin{equation*}\tag{P}\label{eq:parabola}
+ E_3(D)\ll p^{2-\gamma_3},\qquad \gamma_3=1/20\,000 .
+\end{equation*}
+\end{proposition}
+
+\begin{proposition}[Lifted cubic]\label{prop:cubic}
+Put \(R=\Z/p^2\Z\). Let \(Y\subseteq\Fp\), and choose any lifts
+\(s(y)\in R\) with \(s(y)\equiv y\bmod p\) for \(y\in Y\).
+For \(F=\{(s(y),s(y)^2,y^3):y\in Y\}\subset R^2\times\Fp\),
+\begin{equation*}\tag{C}\label{eq:cubic}
+ E_6(F)\ll p^{9-\gamma_4},\qquad \gamma_4=10^{-7}.
+\end{equation*}
+\end{proposition}
+
+\subsection{One witness for each first digit}
+
+Let \(Y_x\subseteq\Fp\) consist of the \(y\) for which some
+\(t\bmod p^{j-1}\) with \(t\equiv y\bmod p\) satisfies
+\(|T(x+pt)|\ge p^{-\beta/2}\). Choose any \(n\) distinct such digits
+and one witnessing frequency for each, forming \(F\subseteq G\).
+Then for every integer \(s\ge1\),
+\begin{equation*}\tag{M}\label{eq:moment}
+ (np^{-\beta/2})^{2s}\ll p^{-u+\beta}|G|E_s(F).
+\end{equation*}
+To prove this, choose \(a_\lambda\) of modulus one so that
+\(a_\lambda\widehat\mu(\lambda)=|\widehat\mu(\lambda)|\).
+For \(P(U)=\sum_{\lambda\in F}a_\lambda\langle\lambda,U\rangle\)
+the left side is at most
+\[
+ \left(\sum_U|\mu(U)||P(U)|\right)^{2s}
+ \le\left(\sum_U|\mu(U)||P(U)|^s\right)^2
+ \le\sum_U|\mu(U)|^2\sum_U|P(U)|^{2s}.
+\]
+Expansion and orthogonality bound the last moment by \(|G|E_s(F)\).
+After scaling by \(c^{-1}\), an additive projection injective on the
+chosen points can only increase the energy, since each relation
+projects to a distinct relation.
+
+\subhead{The square}
+Take \(s=1\), \(n=|Y_x|\). Since \(E_1(F)=n\) and \(|G|=p\),
+we have \(|Y_x|\ll p^{2\beta}\).
+
+\subhead{The cube}
+Take \(s=3\), \(n=\min(|Y_x|,\lfloor\sqrt p\rfloor)\). Projection
+to \((y,y^2)\) is injective on these witnesses. Since \(|G|=p^3\),
+\eqn{parabola} yields
+\[
+ n^6\ll p^{3-\gamma_3+4\beta},\qquad n\ll p^{1/2-23\beta/3}.
+\]
+For large \(p\) this excludes \(n=\lfloor\sqrt p\rfloor\).
+Thus the latter bound holds for \(|Y_x|\).
+
+\subhead{The fourth power}
+Take \(s=6\), \(n=|Y_x|\). Now \(|G|=p^6\). Reduction of every
+coordinate modulo \(p\) would leave at most \(p^3\) possible
+sixfold sums. By Cauchy--Schwarz the resulting energy is at least
+\(n^{12}/p^3\), too large in~\eqn{moment}. Instead project to
+\((t\bmod p^2,t^2\bmod p^2,y^3)\). This is exactly the set in
+Proposition~\ref{prop:cubic}, with the lift of \(y\) chosen by the
+witness. No regularity of this choice is available. By~\eqn{cubic},
+\[
+ n^{12}\ll p^{12-\gamma_4+7\beta},\qquad
+ |Y_x|\ll p^{1-993\beta/12}.
+\]
+
+\subsection{Transfer using two projections}\label{sec:interval}
+
+It suffices to treat an interval \(I\) of \(H\) integers with
+\(N_0\le H\le2N_0\). For \(N\ge N_0\) partition into blocks of length
+\(N_0\) and append the remainder to the last block. Take
+\(A=\lfloor Hp^{-2\beta}\rfloor\), so \(1\le A\le H<p\),
+\(AB/H\le p^{-\beta}\) and \(AH\asymp p^{2\ell-2\beta}\).
+Average translations by \(ab\) with \(1\le a\le A,\ 1\le b\le B\).
+The endpoint cost is at most \(2AB\). Factoring out \(\chi(a)\)
+gives
+\[
+ H^{-1}\left|\sum_{n\in I}\chi(n)\right|
+ \le 2AB/H+Z,\qquad
+ Z=\frac1{AH}\sum_{a\le A,\ n\in I}|W(n/a)|.
+\]
+In this average \(a\) is positive and \(n/a\) is taken modulo \(p^j\).
+Use Lemma~\ref{lem:spacing} with \(\mathcal D=[1,A]\cap\Z\).
+Put \(\mathcal E=\{x+py\bmod p^2:0\le x<p,\ y\in Y_x\}\).
+By convexity and the definition of \(T\),
+\begin{equation}\label{eq:transfer}
+ Z^k\le \frac1{AH}\sum_{x\bmod p}\nu_p(x)d_x
+       +p^{-\beta/2}
+       +\frac1{AH}\sum_{z\in\mathcal E}\nu_{p^2}(z).
+\end{equation}
+In the last term we count every continuation of each exceptional
+pair of digits. Outside those pairs the threshold holds for all
+continuations at once.
+
+Since \(p\le AH\le p^2\), Cauchy--Schwarz, \eqn{spacing} and
+\eqn{basecost} bound the first and last terms respectively by
+\[
+ O\big((\log p)^{1/2}p^{-\beta/(2u)}\big),\qquad
+ O\big((\log p)^{1/2}(|\mathcal E|/(AH))^{1/2}\big).
+\]
+The exponents \(e_1,e_2\) in \(|\mathcal E|\ll p^{e_1}\),
+\(AH\asymp p^{e_2}\) and the resulting saving after absorbing
+logarithms are
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+\(j\)& \(e_1\)& \(e_2\)& bound for \(Z^k\)\\
+\midrule
+\(2\)& \(1+2\beta\)&\(7/5-2\beta\)&\(\ll p^{-\beta/5}\)\\
+\(3\)& \(3/2-23\beta/3\)&\(3/2-5\beta\)&\(\ll p^{-\beta/5}\)\\
+\(4\)& \(2-993\beta/12\)&\(2-6\beta\)&\(\ll p^{-\beta/8}\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular the cube has \((e_2-e_1)/2=4\beta/3\).
+Take the \(k\)-th root, include the endpoint error and sum over
+blocks. We have proved, subject to~\eqn{parabola} and~\eqn{cubic},
+\begin{equation}\label{eq:shallow}
+ |S_\chi(M,N)|\ll N(p^j)^{-\sigma_j}\quad(N\ge N_0),\qquad
+ \sigma_j=
+ \begin{cases}
+   \beta/(5jk)&(j=2,3),\\
+   \beta/(32k)&(j=4).
+ \end{cases}
+\end{equation}
+Thus \(\sigma_3=\eta_3\) and \(\sigma_4=1/(96\cdot10^{20})\).
+All three exponents exceed \(5\eta\).
+
+\section{Additive estimates for both curves}\label{sec:additive}
+
+The parabola and the lifted cubic require two common estimates.
+A dense graph gives a small sumset after passing to subsets.
+A small difference set then controls repeated additions and
+differences. We record the losses since they enter both exponents.
+Write \(jA\) for a sum of \(j\) copies of \(A\), and \(s\cdot A\)
+for its dilation by \(s\).
+
+\subsection{From a dense graph to a small sumset}
+
+\begin{lemma}\label{lem:dense}
+Let \(X,Y,Z\) be finite sets in an abelian group, with
+\(|X|,|Y|\le L\), \(L\ge1\). Suppose at least \(\alpha L^2\)
+pairs \((x,y)\in X\times Y\) satisfy \(x+y\in Z\), where \(0<\alpha\le1\). Then there are \(X'\subseteq X,\ Y'\subseteq Y\)
+with
+\begin{equation}\label{eq:dense}
+      |X'|,|Y'|\gg\alpha L,\qquad |X'+Y'|\ll |Z|^3 L^{-2}\alpha^{-5}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Join the indicated pairs and remove left vertices of degree below \(\alpha
+L/2\), leaving at least \(\alpha L^2/2\) edges. Call an ordered pair of
+remaining left vertices bad if it has fewer than \(\kappa L\) common
+neighbors, where \(\kappa=\alpha^3/512\). For uniform \(y\in Y\), let \(U\) be
+its neighborhood and \(b(U)\) the number of bad pairs in \(U^2\). Then
+\[
+ \E|U|^2\ge \frac{\alpha^2 L^4}{4|Y|^2},\qquad
+ \E b(U)\le \frac{\kappa L^3}{|Y|}.
+\]
+Since \(|Y|\le L\), the second bound times \(64/\alpha\) is at most half the
+first lower bound. Some \(U\) therefore satisfies
+\[
+              |U|^2-(64/\alpha)b(U)\ge\alpha^2 L^2/8 .
+\]
+Keep in \(X'\) those \(x\in U\) with at most \(\alpha |U|/8\) bad partners in
+\(U\). At most \(|U|/8\) vertices are lost. Let \(Y'\) consist of the \(y\)'s
+with at least \(\alpha |U|/4\) neighbors in \(U\). Summing the degrees out of
+\(U\) gives \(|Y'|\ge\alpha L/4\).
+
+For every \(x\in X'\), \(y\in Y'\), there are at least \(\alpha |U|/8\)
+neighbors \(x_1\in U\) of \(y\) forming a good pair with \(x\). Each has at
+least \(\kappa L\) choices of a common neighbor \(y_1\). This gives
+\(\gg\alpha^5 L^2\) representations
+\[
+                x+y=(x+y_1)-(x_1+y_1)+(x_1+y)
+\]
+by triples in \(Z^3\). For fixed \(x,y\), the first and last entries recover
+\(y_1,x_1\). Taking one pair for each distinct sum, the triples for different
+sums are disjoint. This proves~\eqn{dense}.
+\end{proof}
+
+\subsection{Iterated difference sets and energy}
+
+For nonempty finite sets in an abelian group we use Ruzsa's triangle inequality
+\begin{equation}\label{eq:triangle}
+                  |E-F|\le |E-J|\,|J-F|/|J|.
+\end{equation}
+For each difference choose a representation \(e-f\), and map that difference
+and \(j\in J\) to \((e-j,j-f)\). The sum recovers the difference, and its
+chosen representation then recovers \(j\).
+
+\begin{lemma}\label{lem:grow}
+If \(A\ne\varnothing\) is finite in an abelian group and
+\(|A-A|\le K|A|\), then for \(m,n\ge1\),
+\begin{equation*}\tag{A}\label{eq:growth}
+ |mA-nA|\le K^{m+n}|A|.
+\end{equation*}
+If \(|X|\le L\) and \(E_2(X)\ge L^3/K\), \(K,L\ge1\), there
+exists \(X'\subseteq X\) with
+\begin{equation*}\tag{B}\label{eq:bsg}
+ |X'|\gg L/K,\qquad |X'-X'|\ll LK^{17}.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+Following the minimal-growth argument of
+Petridis~\cite{Pet}, choose nonempty \(U\subseteq A\) minimizing
+\(D=|U-A|/|U|\), so \(D\le K\). For any finite \(C\),
+\[
+                          |U-A+C|\le D|U+C|.
+\]
+Indeed, when adjoining \(c\) to \(C\), put \(U'=\{u\in U:u+c\in U+C\}\). At
+most \(|U-A|-|U'-A|\le D(|U|-|U'|)\) new elements appear on the left, since
+\(U'-A+c\) is already covered. The increase in \(|U+C|\) is exactly
+\(|U|-|U'|\). Induction from the empty set proves the inequality. Iterating
+with \(C\) equal to successive sums of copies of \(-A\) gives \(|U-jA|\le
+D^j|U|\). Apply~\eqn{triangle} with \(E=mA,J=U,F=nA\) to prove~\eqn{growth}.
+
+For~\eqn{bsg} let \(Z\) consist of sums of two elements of \(X\)
+with at least \(L/(2K)\) ordered representations. The omitted sums
+contribute at most \(L^3/(2K)\) to the energy. Each sum has at most
+\(L\) representations, so \(Z\) accounts for at least \(L^2/(2K)\)
+pairs and \(|Z|\le2KL\). Lemma~\ref{lem:dense} applied to two
+copies of \(X\) gives \(X',Y'\subseteq X\) of size \(\gg L/K\)
+with \(|X'+Y'|\ll LK^8\). Use~\eqn{triangle} through \(-Y'\)
+to conclude.
+\end{proof}
+
+\subsection{Dilations in a field or a ring}
+
+For a nonempty finite subset \(A\) of a commutative ring put
+\(D_t=|A-t\cdot A|/|A|\). Suppose \(D_1\le K\).
+For a unit \(s\), scaling gives \(D_{1/s}=D_s\), and~\eqn{triangle} with
+\(J=s\cdot A\) gives \(D_{st}\le D_sD_t\). The product bound also
+holds when \(s=0\), as \(D_0=1\) and every \(D_t\ge1\). For addition and subtraction we
+have
+\begin{equation}\label{eq:scalaradd}
+                         D_{s\pm t}\le K^5D_sD_t .
+\end{equation}
+Indeed take a maximal family of disjoint translates \(A-v\) with \(v\in s\cdot
+A\). There are at most \(D_s\) of them, and every element of \(s\cdot A\) lies
+in a translate of \(A-A\) by one of the chosen \(v\)'s. Cover \(t\cdot A\) the
+same way. Since \((s\pm t)\cdot A\subseteq s\cdot A\pm t\cdot A\), the
+resulting cover of \(A-(s\pm t)\cdot A\) uses at most \(D_sD_t\) translates of
+\(3A-2A\). By~\eqn{growth} this proves~\eqn{scalaradd}, even for nonunits.
+
+\begin{lemma}\label{lem:dilate}
+Let \(A\subseteq\Fp\) be nonempty and write \(D_s=|A-s\cdot A|/|A|\). Suppose
+\(D_1\le K\) and \(D_s\le K\) for all \(s\in S\subseteq\Fp\), with \(K\ge1,\
+|S|\ge2\). Then
+\begin{equation}\label{eq:dilate}
+             \min(p,|S|^2)\le K^{27}\big(|A|+p/|A|\big).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Form the ratio set
+\[
+                R=\{(s_1-s_2)/(s_3-s_4):s_i\in S,\ s_3\ne s_4\}.
+\]
+By~\eqn{scalaradd} we have \(D_{s-t}\le K^7\) for \(s,t\in S\), so \(D_r\le
+K^{14}\) on \(R\). If \(R=\Fp\) we have \(p\) scalars with this bound.
+Otherwise some \(r\in R\) has \(1+r\notin R\), since addition of 1 cycles
+through the whole prime field. The map \((s,t)\mapsto s+(1+r)t\) is injective
+on \(S^2\), as a collision with different \(t\)'s would give \(1+r\in R\). We
+have \(D_{1+r}\le K^{20}\), \(D_{(1+r)t}\le K^{21}\), and \(D_{s+(1+r)t}\le
+K^{27}\). Thus in either case at least \(\min(p,|S|^2)\) scalars \(w\) satisfy
+\(D_w\le K^{27}\).
+
+For each such \(w\), the number of solutions \(a-wb=a'-wb'\) in \(A^4\) is at
+least \(|A|^3/K^{27}\) by Cauchy--Schwarz. Over all \(w\in\Fp\) it is at most
+\(p|A|^2+|A|^4\), by separating \(b=b'\) and using uniqueness of \(w\)
+otherwise. This proves~\eqn{dilate}.
+\end{proof}
+
+\section{From triple sums to point-line incidences}\label{sec:energy}
+
+The elementary bound \(E_3(D)\le 2|D|^4\) reaches \(2p^2\) at the
+critical size \(\sqrt p\). In~\eqn{moment} with \(s=3\) this would leave no room
+for the threshold defining a large value. The following weak
+quantitative version of the prime-field incidence theorem of
+Bourgain, Katz and Tao~\cite{BKT} gives the needed saving.
+Enlarging the two sets to \(p\) points and \(p\) lines, we obtain
+the stronger bound \(I(\mathcal P,\mathcal L)\ll p^{22/15}\) from
+Stevens and de Zeeuw~\cite[Theorem~3]{SdZ}. We prove the estimate
+below by the projective grid argument. Write
+\(\gamma=\gamma_3=1/20\,000\), \(m=\sqrt p\) and \(H=p^\gamma\)
+throughout this section.
+
+\begin{proposition}[Prime-field incidences]\label{prop:inc}
+For a set \(\mathcal P\) of at most \(p\) points and a set
+\(\mathcal L\) of at most \(p\) distinct affine lines in \(\Fp^2\),
+\begin{equation}\label{eq:inc}
+ I(\mathcal P,\mathcal L)
+ =\#\{(P,\ell)\in\mathcal P\times\mathcal L:P\in\ell\}
+ \ll m^3/H .
+\end{equation}
+\end{proposition}
+
+\begin{proof}[Proof of Proposition~\ref{prop:parabola} assuming Proposition~\ref{prop:inc}]
+A point of \(D+D\) has at most two ordered representations. The
+sum of two parameters and the sum of their squares determine their
+product since \(p\) is odd. Apply the bijection
+\((u,v)\mapsto (u,v+u^2)\) to \(D+D\), obtaining a point set
+\(\mathcal P\) of size at most \(p\). Let \(r(w)\) count ordered
+triples of \(D\) summing to \(w=(w_1,w_2)\). If the first pair
+sums to \((u,v)\), then \(w_2-v=(w_1-u)^2\). Thus
+\[
+ r(w)\le2|\mathcal P\cap\ell_w|,\qquad
+              \ell_w:\ V=2w_1 U+w_2-w_1^2 .
+\]
+Distinct \(w\)'s give distinct lines. Also \(r(w)\le2m\) by fixing
+the third point. The \(p\) largest values of \(r\), breaking ties
+arbitrarily, have sum \(R\ll m^3/H\) by~\eqn{inc}. Each remaining
+value is at most \(R/p\). Therefore
+\[
+ E_3(D)=\sum_w r(w)^2\le 2mR+(R/p)|D|^3\ll m^4/H=p^{2-\gamma}.
+ \qedhere
+\]
+\end{proof}
+
+\subsection{A grid with many directions}
+
+To prove Proposition~\ref{prop:inc}, we will exclude \(I\ge m^3/H\) for all
+sufficiently large \(p\). Suppose, to the contrary, that there are at least
+this many incidences. Each of the two sums of squared degrees of the incidence
+graph is at most \(2m^4\). Two distinct points determine at most one line and
+two distinct lines meet in at most one point, while the diagonal contributes
+at most \(m^4\). Delete vertices on both sides of degree greater than
+\(32mH\), losing at most \(m^3/(8H)\) edges in total. Repeatedly delete
+vertices of current degree below \(m/(8H)\), losing at most \(m^3/(4H)\) more.
+A nonempty graph remains, with all degrees between \(m/(8H)\) and \(32mH\).
+
+Choose a remaining line \(\ell\). Let \(D\) be the set of its remaining points
+and \(\nu=|D|\gg m/H\). For \(a\in D\), let \(G_a\) consist of remaining points
+off \(\ell\) joined to \(a\) by remaining lines. The lines at \(a\) other than
+\(\ell\) are disjoint off \(\ell\), so
+\[
+                          |G_a|\gg m^2/H^2 .
+\]
+There are at most \(m^2\) points in the union. If \(h(P)\) counts the sets
+containing \(P\), then H\"older gives
+\[
+   \sum_{a,b,c\in D}|G_a\cap G_b\cap G_c|=\sum_P h(P)^3
+               \ge (\sum_P h(P))^3/m^4\gg \nu^3m^2/H^6 .
+\]
+Repeated indices cost at most \(3\nu^2m^2\), negligible since \(\nu/H^6\gg
+m/H^7\to\infty\). Fix distinct \(a,b\) for which the sum over the remaining
+\(c\)'s is \(\gg \nu m^2/H^6\). Since each term is at most \(m^2\), \(\gg \nu/H^6\)
+distinct \(c\)'s give intersections of size \(\gg m^2/H^6\). This last
+assertion follows by dropping terms below half the lower bound for the
+average.
+
+View the plane in homogeneous coordinates \([X:Y:Z]\), representing ordinary
+points by \([X:Y:1]\). The line \(\ell\) is the projectivization of a
+two-dimensional vector subspace. Vectors representing \(a,b\) form a basis of
+that subspace. Extend them to a basis of \(\Fp^3\) and change coordinates so
+\(\ell\) becomes the line at infinity and \(a,b\) are the two coordinate
+directions. This invertible linear change preserves incidences, and points off
+\(\ell\) have nonzero last coordinate and can be rescaled to last coordinate
+1. Lines through \(a\) or \(b\), other than \(\ell\), now have fixed first or
+fixed second coordinate, in some order.
+
+Thus \(G_a\cap G_b\) lies in \(X\times Y\) with \(|X|,|Y|\le L=32mH\). Every
+selected \(c\) gives a distinct direction of lines \(x+dy=z\), \(d\ne0\), with
+a set \(Z_d\) of at most \(L\) choices of \(z\). Indeed the directions other
+than the two axes have unique such normalized equations. We obtain a set
+\(T\subseteq\Fp^\times\) with
+\begin{equation}\label{eq:dirs}
+ \begin{split}
+       |T|&\gg m/H^7,\\
+       \#\{(x,y)\in X\times Y:x+dy\in Z_d\}&\gg m^2/H^6
+                     \qquad(d\in T).
+ \end{split}
+\end{equation}
+
+\subsection{A common set of dilations}
+
+Apply~\eqn{dense} to \(X,d\cdot Y,Z_d\) with \(\alpha\) a sufficiently small positive constant times
+\(H^{-8}\). By~\eqn{dirs}, for every \(d\in T\) this gives sets \(X_d\subseteq
+X\) and \(Y_d\subseteq Y\) satisfying
+\begin{equation}\label{eq:rect}
+       |X_d|,|Y_d|\gg m/H^7,\qquad |X_d+d\cdot Y_d|\ll mH^{41}.
+\end{equation}
+The rectangles \(Q_d=X_d\times Y_d\) each have size \(\gg m^2/H^{14}\) inside
+a universe of size \(\ll m^2 H^2\). Cauchy--Schwarz applied to their
+multiplicity gives
+\[
+             \sum_{d,e\in T}|Q_d\cap Q_e|\gg |T|^2m^2/H^{30}.
+\]
+Fix \(d_0\) with at least the average sum over \(d\). Dropping terms below a
+sufficiently small constant times \(m^2/H^{30}\), and bounding each term by
+\(L^2\), leaves \(\gg |T|/H^{32}\gg m/H^{39}\) indices \(d\). Write
+\(X_0=X_{d_0},Y_0=Y_{d_0}\). For each retained \(d\),
+\[
+           X_* = X_d\cap X_0,\qquad Y_* = Y_d\cap Y_0
+\]
+both have size \(\gg m/H^{31}\), since their product of sizes is \(\gg
+m^2/H^{30}\) and each is at most \(L\).
+
+The sets in~\eqn{rect} vary with \(d\). To keep the same set on both sides of
+the difference, put \(s=d/d_0\) and apply~\eqn{triangle} successively along
+the sequence
+\[
+    d_0\cdot Y_0,\quad -X_*,\quad d\cdot Y_*,\quad
+             -s\cdot X_0,\quad d\cdot Y_0 .
+\]
+Every consecutive difference set has size \(\ll mH^{41}\). In order, they are
+contained in \(X_0+d_0\cdot Y_0\), the negative of \(X_d+d\cdot Y_d\), and the
+dilations by \(s,-s\) respectively of \(X_0+d_0\cdot Y_0\). Dividing the
+product of these four bounds by the three intermediate cardinalities gives
+\[
+ |Y_0-s\cdot Y_0|=|d_0\cdot Y_0-d\cdot Y_0|
+ \ll mH^{4\cdot41+31+31+7}=mH^{233}.
+\]
+Also \(|Y_0-Y_0|\ll mH^{89}\) by~\eqn{triangle} through \(-X_0\) after scaling
+by \(d_0\). Hence~\eqn{dilate} applies with \(A=Y_0\), the set \(S\) of the
+retained ratios \(s\), and \(K=C H^{240}\) for a suitable absolute constant
+\(C\). We have \(|S|\gg m/H^{39}\) and \(m/H^7\ll |A|\ll mH\). It follows that
+\[
+              m^2/H^{78}\ll m H^{27\cdot240+7},
+              \qquad m\ll H^{6565}.
+\]
+Since \(6565/20000<1/2\), this contradicts \(m=p^{1/2}\) for large \(p\). We
+have proved Proposition~\ref{prop:inc}, hence~\eqn{parabola}.\hfill\(\square\)
+
+\section{The twelfth moment of a lifted cubic}\label{sec:cubic}
+
+We prove Proposition~\ref{prop:cubic}. Put \(g=\gamma_4=10^{-7}\),
+\(R=\Z/p^2\Z\), \(\mathcal H=R^2\times\Fp\) and let
+\(\pi:\mathcal H\to\Fp^3\) be reduction. Write
+\[
+ f(y)=(s(y),s(y)^2,y^3),\qquad F=f(Y).
+\]
+We may take \(p\) sufficiently large. Triple sums have a useful
+rigidity property. Their projections determine the three parameters
+up to order. If the twelfth moment is too large, this rigidity
+extends in a weaker form to longer, balanced sums. For each projected
+sum only a short list of lifts will be possible.
+
+A fourth difference of the projected curve is zero, so all fourth
+differences upstairs share a single list. Our aim is to force many
+\emph{third} differences of \(s\) to vanish. This by itself is
+compatible with ordinary integer representatives on a short interval.
+The second coordinate will also constrain the squares of centered
+differences. We first explain why the two constraints together are
+incompatible with reduction modulo \(p\).
+
+\subsection{The obstruction to an additive section}
+
+For \(A\subseteq R\) put \(A^{[2]}=\{a^2:a\in A\}\). In particular
+\(A^{[2]}\) and the sumset \(2A\) have different meanings.
+
+\begin{lemma}\label{lem:ring}
+Let \(A\subseteq R\) reduce injectively modulo \(p\), \(n=|A|\ge6\)
+and \(B=A^{[2]}\). Suppose \(K\ge1\) satisfies
+\[
+ |A-A|,\ |B-B|\le Kn,\qquad n/(6K)>\sqrt p .
+\]
+Then
+\begin{equation*}\tag{R}\label{eq:ring}
+ n\le512^{12} K^{160}.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+For \(h\in R\) put \(A_h=\{a\in A:a+h\in A\}\). The differences
+with \(|A_h|<n/(2K)\) account for at most \(n^2/2\) pairs.
+There are therefore at least \(n/2\) remaining differences. Omit
+zero to get a set \(H\) of at least \(n/3\) units. At most \(2K\)
+of them have any one reduction, since for each \(a\) there is at
+most one other point with a prescribed offset modulo \(p\).
+Also \(n/2\le |B|\le n\) by reduction of squares.
+
+For \(h\in H\), differencing squares gives
+\(2h\cdot A_h\subseteq B-B-h^2\).
+Use~\eqn{triangle} through \(2h\cdot A_h\) and~\eqn{growth}
+for \(B\) with ratio \(2K\) to get
+\[
+ |B-2h\cdot A|
+ \le\frac{|2B-B|\,|A-A|}{|A_h|}
+ \le16K^5n .
+\]
+Fix \(h_0\in H\) and put \(D_t=|A-t\cdot A|/n\).
+Another application of~\eqn{triangle}, through \(B\) between
+\(2h_0\cdot A\) and \(2h\cdot A\), gives
+\(D_{h/h_0}\le512K^{10}\). Select a set \(S\) of these ratios
+with distinct reductions, of size at least \(n/(6K)\).
+
+For each \(w\in\Fp\) two different pairs in \(S^2\) have the same
+value of \(s+wt\bmod p\), since \(|S|^2>p\). The two second
+entries must differ by a unit, by injectivity of reduction on \(S\).
+Thus \(w\) has a lift \(b(w)\) which is a quotient of differences
+of elements of \(S\) with unit denominator. Apply~\eqn{scalaradd},
+then the product inequality with the inverse denominator as the
+unit factor. We obtain
+\[
+ D_{b(w)}\le \big(K^5(512K^{10})^2\big)^2=512^4K^{50}.
+\]
+For \(v,w\in\Fp\) the element \(t=b(v)+b(w)-b(v+w)\) is a
+multiple of \(p\). Two more uses of~\eqn{scalaradd} give
+\(D_t\le512^{12}K^{160}\). If \(t\ne0\), then \(D_t=n\).
+Indeed, from \(a-ta'\) reduction determines \(a\), and multiplication
+by \(t\) then determines \(a'\bmod p\), hence \(a'\).
+If~\eqn{ring} failed, all these defects would vanish. The lifts
+would define an additive section of \(R\to\Fp\). This is impossible
+since \(pb(1)=b(0)=0\) whereas \(b(1)\equiv1\bmod p\).
+\end{proof}
+
+\subsection{From high energy to short lists}\label{sec:lists}
+
+Suppose \(E_6(F)\ge p^{9-g}\). If the three power sums of a triple
+are \(P_1,P_2,P_3\) in the field, its elementary symmetric functions
+are
+\[
+ P_1,\qquad (P_1^2-P_2)/2,\qquad
+ (P_1^3-3P_1P_2+2P_3)/6 .
+\]
+They determine the monic polynomial with these three roots, including
+multiplicities. Since each parameter has just one chosen lift,
+\(\pi\) is injective on \(3F\) and each element of \(3F\) has at
+most six ordered representations. Splitting a six-tuple into two
+triples therefore gives \(E_2(3F)\ge6^{-4}p^{9-g}\).
+By~\eqn{bsg} with \(L=p^3,\ K=6^4p^g\), some \(X\subseteq3F\)
+satisfies
+\[
+ |X|\gg p^{3-g},\qquad |X-X|/|X|\ll p^{18g}.
+\]
+
+Every fiber of \(\pi\) on \(8X-8X\) has cardinality at most
+\(L_0=Cp^{306g}\) for an absolute \(C\). In fact, for a fiber
+\(J\) the sums in \(J+X\) have unique pair representations.
+Reduction recovers the summand from \(X\), as \(\pi\) is constant
+on \(J\) and injective on \(X\). Hence
+\[
+ |J||X|=|J+X|\le |9X-8X|\ll p^{17\cdot18g}|X|
+\]
+by~\eqn{growth}. Choose one ordered triple for each element of \(X\).
+Fixing its first two parameters in at most \(p^2\) ways gives
+\(v\in2F\) and \(Y'\subseteq Y\) with \(|Y'|\gg p^{1-g}\)
+and \(f(Y')\subseteq X-v\). Every balanced sum of at most eight
+positive and equally many negative terms of \(f(Y')\) lies in
+\(8X-8X\), by padding with equal terms. Thus a single list of at
+most \(L_0\) possibilities works for \emph{all} such sums of any
+given projection.
+
+\subsection{Seven steps and a square identity}
+
+Consider \((y,h_1,\ldots,h_7)\in\Fp^8\) with all the vertices
+\(y_J=y+\sum_{i\in J}h_i\) in \(Y'\), for \(J\subseteq\{1,\ldots,7\}\).
+There are \(\gg p^{8-128g}\) such cubes. To see this, fix the first
+\(d-1\) steps. For independent uniform \(y,h_d\) the bases
+\(y,y+h_d\) are independent uniform. Thus the normalized count
+of \(d\)-cubes is the mean square of the conditional count for
+\(d-1\), at least the square of its mean. Iteration from density
+\(|Y'|/p\) gives the assertion. Omit the \(O(p^7)\) cubes having
+a zero step.
+
+Write
+\[
+ \Delta_I F_0=\sum_{J\subseteq I}(-1)^{|I|-|J|}F_0(y_J),
+ \qquad H_I=\prod_{i\in I}h_i\in\Fp .
+\]
+For triples \(T\) and quadruples \(S\) of indices,
+\[
+ \pi\Delta_T f=(0,0,6H_T),\qquad \pi\Delta_S f=0 .
+\]
+Identify \(pR\) with \(\Fp\) by division by \(p\), and set
+\[
+ a_I=\Delta_I s/p\quad (|I|=3,4),\qquad
+ b_S=\Delta_S(s^2)/(2p)\quad(|S|=4).
+\]
+For fixed steps in \(T\), \(a_T\) has at most \(L_0\) possible
+values independently of the base and the other steps. All pairs
+\((a_S,b_S)\) lie in one list of size at most \(L_0\), independent
+even of the steps. Indeed the differences use four or eight positive
+terms and equally many negative terms, as required in \sect{lists}.
+
+The square coordinate gives the identity in \(\Fp\)
+\begin{equation*}\tag{Q}\label{eq:square}
+ b_S=\left(y+\sum_{i\in S}h_i\right)a_S+
+                     \sum_{i\in S}h_i a_{S\setminus\{i\}} .
+\end{equation*}
+Choose lifts \(Y_0,\widetilde h_i\) of the base and steps and write
+\(s(y_J)=Y_0+\sum_{i\in J}\widetilde h_i+pw_J\).
+In squaring, the last term has square zero in \(R\), and the
+fourth difference kills the square of the affine part.
+For the coefficient of \(h_i\), the signed sum of \(w_J\) over
+\(J\ni i\) is \(\Delta_S w+\Delta_{S\setminus\{i\}}w\), with
+differences here taken on the indexed vertices. The third and fourth
+differences of the affine part itself vanish. This gives~\eqn{square}.
+
+With all steps fixed, a nonzero \(a_S\) determines \(y\) in
+\eqn{square} once the pair and the four triple values are chosen.
+Allowing the \(35\) choices of \(S\), at most \(O(p^7L_0^5)\)
+cubes are lost by requiring \(a_S=0\) for every \(S\).
+On the remaining cubes we have
+\begin{equation*}\tag{U}\label{eq:inclusion}
+ \frac{b_S}{H_S}=\sum_{\substack{T\subset S\\ |T|=3}}\frac{a_T}{H_T}.
+\end{equation*}
+
+\subsection{Recovering the third differences}
+
+For a cube with \(d\ge4\) steps, the ratio of quadruples of indices
+to triples is \((d-3)/4\). Thus seven steps give a square system. Order each family lexicographically. The
+\(35\times35\) matrix \(M=(\ind_{T\subset S})_{S,T}\) in
+\eqn{inclusion} has
+\begin{equation}\label{eq:det}
+ \det M=-4\cdot3^6\cdot2^{14}=-47\,775\,744 .
+\end{equation}
+Here is a direct computation over the reals. Reversing the rows
+replaces each quadruple by the complement of the corresponding
+triple, giving the disjointness matrix \(K\) on triples. For
+\(0\le i\le3\), let \(V_i\) be the span of the functions
+\(e_I(T)=\ind_{I\subseteq T}\), \(|I|=i\). These spaces are nested,
+by summing over one-element extensions. They have dimensions
+\(1,7,21,35\). Indeed the map from functions on \(r\)-sets to
+functions on \((r+1)\)-sets given by summing over contained
+\(r\)-sets has matrix \(U_r\). Counting shared subsets gives
+\[
+ U_r^{\mathsf t} U_r=(7-2r)\operatorname{Id}+U_{r-1}U_{r-1}^{\mathsf t}
+ \qquad(0\le r\le2),
+\]
+where the last term is zero for \(r=0\). Hence each map is injective,
+and composing them gives the claimed ranks up to nonzero factorials.
+Now
+\[
+ (K e_I)(T)=(4-i)\ind_{I\cap T=\varnothing}
+           =(4-i)\sum_{J\subseteq I}(-1)^{|J|}e_J(T).
+\]
+The diagonal scalars on the successive quotients, starting at
+\(V_0\), are \(4,-3,2,-1\) with multiplicities \(1,6,14,14\).
+The row reversal has sign \((-1)^{35\cdot34/2}=-1\),
+proving~\eqn{det}. In particular \(M\) is invertible over \(\Fp\)
+for \(p>3\).
+
+Fix \(T_0=\{1,2,3\}\) and its steps. If \(a_{T_0}\ne0\), choose
+this value from its list and the \(35\) values \(b_S\) from the
+common list. The corresponding row of \(M^{-1}\) yields
+\[
+ \frac{a_{T_0}}{H_{T_0}}=\sum_{|S|=4}(M^{-1})_{T_0,S}\frac{b_S}{H_S}.
+\]
+Multiply by \(h_4h_5h_6h_7\). The left side has degree four in
+these four variables with nonzero coefficient. Each term on the
+right has degree at most three, since every quadruple uses at least
+one of these steps. The resulting nonzero polynomial has at most
+\(4p^3\) zeros. In general a nonzero polynomial of total degree
+\(d\) in \(m\) variables has at most \(dp^{m-1}\) zeros. Induct on
+\(m\), using the leading coefficient in the last variable, of
+degree at most \(d-b\) when the last variable has degree \(b\).
+Off its zeros there are at most \(b\) choices.
+
+Allowing \(p\) bases, the three fixed steps to vary, and all list
+choices costs \(O(p^7L_0^{36})\) cubes. Since
+\((36\cdot306+128)g<1\), there remain \(\gg p^{8-128g}\) cubes
+with \(\Delta_{T_0}s=0\) in \(R\). Forget the last four steps,
+each initial cube having at most \(p^4\) extensions. We obtain
+\(\gg p^{4-128g}\) complete three-dimensional cubes with vanishing
+third difference.
+
+\subsection{Centering the cubes}
+
+For each such cube put \(z=y+(h_1+h_2+h_3)/2\). Write the four
+odd-subset vertices, in the order \(\{1\},\{2\},\{3\},\{1,2,3\}\),
+as \(z+a_i\), \(1\le i\le4\). Their opposites are \(z-a_i\).
+At fixed \(z\) set
+\[
+ u_z(a)=\frac{s(z+a)-s(z-a)}2,\qquad
+ U_z=\{u_z(a):z+a,z-a\in Y'\}\subseteq R.
+\]
+Reduction gives \(a\), so is injective on \(U_z\). Also
+\(U_z=-U_z\). Vanishing of the third difference gives
+\(\sum_i u_z(a_i)=0\). The ordered quadruple recovers the cube
+given \(z\), since \(y=z-a_4\) and \(h_i=a_i+a_4\) for \(i\le3\).
+By symmetry the number of zero-sum quadruples is \(E_2(U_z)\).
+For some \(z\) we conclude that \(E_2(U_z)\gg p^{3-128g}\).
+
+For this same center we claim
+\begin{equation*}\tag{S}\label{eq:center}
+ |U_z^{[2]}-U_z^{[2]}|\le pL_0 .
+\end{equation*}
+Put \(r_\pm=s(z\pm a)\) and fix a lift \(Z\) of \(z\). Since
+\((r_++r_-)/2-Z\) has square zero in \(R\),
+\[
+ u_z(a)^2=(r_+^2+r_-^2)/2-Z(r_++r_-)+Z^2 .
+\]
+Thus a difference of two squares is a fixed linear image of the
+difference of two pair sums of \(f\). Their projected pair sums are
+\((2z,2z^2+2a^2,2z^3+6za^2)\). The differences of these projections
+have at most \(p\) values, indexed by the difference of the squares
+of the two parameters. The fiber bound of \sect{lists} proves~\eqn{center}.
+
+Apply~\eqn{bsg} to \(U_z\) with \(L=p\) and \(K=C'p^{128g}\).
+There is \(A\subseteq U_z\) with
+\[
+ n=|A|\gg p^{1-128g},\qquad |A-A|\ll p^{1+17\cdot128g},
+ \qquad |A^{[2]}-A^{[2]}|\ll p^{1+306g}
+\]
+by~\eqn{center}. Both difference sets have size at most \(K_0n\)
+with \(K_0=C''p^{2304g}\), since \(18\cdot128=2304\).
+As \((128+2304)g<1/2\), we have \(n/(6K_0)>\sqrt p\) for large
+\(p\). Lemma~\ref{lem:ring} would give
+\[
+ p^{1-128g}\ll n\le512^{12}K_0^{160}\ll p^{160\cdot2304g},
+\]
+contrary to \((128+160\cdot2304)g<1\). This proves~\eqn{cubic}.
+\hfill\(\square\)
+
+\section{Conductors and the least nonresidue at a cube}\label{sec:finish}
+
+\begin{proof}[Proof of Theorem~\ref{thm:power}]
+Propositions~\ref{prop:parabola} and~\ref{prop:cubic} establish
+\eqn{shallow}. Together with Proposition~\ref{prop:deep} this gives
+a saving exponent at least \(5\eta\) for primitive characters at all
+depths \(j\ge3\), as well as the asserted stronger pair at \(j=3\).
+For \(j=2\) we have the same \(5\eta\) saving when \(N\ge p^{7/10}\).
+For the bounded moduli excluded in proving these estimates, enlarge
+the absolute constant using the trivial bound \(N\).
+
+Let \(\chi\) be nonprincipal modulo \(q=p^j\). Let \(i\ge1\)
+be the least exponent through whose unit group it factors. The
+resulting primitive character of conductor \(Q=p^i\) agrees with
+\(\chi\) on all integers, including multiples of \(p\). Its sum over
+a period is zero, by multiplying the arguments by a unit on which
+the character is nontrivial. If \(i<j/5\), periodicity therefore
+bounds the sum by \(Q\le q^{1/5}\ll Nq^{-\eta}\).
+For \(i\ge j/5,\ i\ge2\), the required length condition holds
+since \(Q\le q\) and \(3(1/4-\delta)>7/10\). The primitive bound
+gives \(NQ^{-5\eta}\le Nq^{-\eta}\).
+
+Finally suppose \(i=1\). The Fourier coefficients
+\(\sum_{x\bmod p}\chi(x)e_p(ax)\) vanish at \(a=0\) and have a
+common absolute value for \(a\ne0\) by scaling. Their squared
+moduli sum to \(p(p-1)\) by orthogonality, so that value is
+\(\sqrt p\). Fourier inversion and the geometric sum bound
+\(O(p/\min(a,p-a))\) for \(1\le a<p\) give
+\(O(\sqrt p\log(2p))\). This suffices since \(p\le q^{1/3}\).
+\end{proof}
+
+\subsection{The least nonresidue}\label{sec:least}
+
+For completeness, the elementary prime sum needed in Vinogradov's
+argument is
+\[
+   \sum_{\substack{y<r\le X\\r\text{ prime}}}\frac1r
+       =\log\frac{\log X}{\log y}+O(1/\log y)\qquad(2\le y<X).
+\]
+Indeed, let \(\Lambda(r^a)=\log r\) at prime powers and zero elsewhere.
+The prime powers in \((n,2n]\) contribute at most
+\(\log\binom{2n}{n}\le 2n\log 2\) to \(\sum\Lambda\), by the
+prime-power formula for the valuations of factorials. Taking dyadic
+\(n\) yields \(\sum_{m\le X}\Lambda(m)\ll X\).
+Summing \(\log n=\sum_{m\mid n}\Lambda(m)\) and comparing with an integral gives
+\[
+ \sum_{m\le X}\Lambda(m)\lfloor X/m\rfloor
+ =\log(\lfloor X\rfloor!)=X\log X+O(X).
+\]
+After division by \(X\) the total rounding error is \(O(1)\).
+Discarding the bounded contribution
+\(\sum_r\sum_{a\ge2}(\log r)/r^a\) gives
+\(\sum_{r\le X,\ r\ {\rm prime}}(\log r)/r=\log X+O(1)\).
+Partial summation with \(1/\log r\) proves the formula.
+
+\begin{proof}[Proof of Corollary~\ref{cor:least}]
+Take \(X=\lceil q^{1/4-\delta_3}\rceil\), \(y=q^{(1/4-\delta_3/2)/\sqrt{\mathrm e}}\),
+so \(\log X/\log y\to u=\sqrt{\mathrm e}(1-4\delta_3)/(1-2\delta_3)<\sqrt{\mathrm e}\).
+If all units up to \(y\) have value \(1\), so do all \(y\)-smooth units.
+Each exception among the \(X-\lfloor X/p\rfloor\) units has a prime
+factor \(r>y\), and costs at most two in real part. Hence
+\[
+ \frac{\Real S_\chi(0,X)}{X}
+ \ge \frac{\varphi(q)}q-2\sum_{\substack{y<r\le X\\r\text{ prime}}}\frac1r
+ =1-\frac1p-2\log u+o(1),
+\]
+which contradicts Theorem~\ref{thm:power} at \(M=0\), since \(1-2\log u>0\).
+\end{proof}
+
+\subhead{The role of primitivity}
+The corollary records what the interval bound gives by Vinogradov's
+argument. For this particular family the order of the character gives
+the stronger elementary bound \(O((\log p)^2)\). Indeed, the
+restriction of \(\chi\) to the principal units
+has order \(p^2\) by~\eqn{log} with \(r=1\), so its kernel among all units has
+size at most \(p-1\). Put \(Y=(\log p)^2\) and
+\(h=\lfloor 3\log p/\log Y\rfloor\). Products of \(h\) distinct primes up to \(Y\) are units and lie
+in \([1,p^3]\) since \(Y<p\) and \(Y^h\le p^3\). Unique factorization
+therefore gives at least
+\[
+      \binom{\pi(Y)}h\ge \left(\frac{\pi(Y)}h\right)^h
+                 \ge p^{3/2+o(1)}
+\]
+distinct residues modulo \(p^3\). Here we used
+\(\pi(Y)\gg Y/\log Y\), which gives
+\(\log(\pi(Y)/h)\ge\log\log p+O(1)\). The prime count follows from
+\(4^n/(2n+1)\le\binom{2n}n\le(2n)^{\pi(2n)}\), since each prime
+power contributes at most one to the corresponding valuation.
+Thus some prime up to \(Y\) has character value different from \(1\).
+In fact, any unit \(a\) with \(\chi(a)=1\) satisfies
+\(a^{p-1}\equiv 1\pmod{p^3}\), so a nonzero Fermat quotient modulo
+\(p\) already suffices; Bourgain, Ford, Konyagin and
+Shparlinski~\cite[Theorem~1]{BFKS} obtain the stronger bound
+\((\log p)^{463/252+o(1)}\). For comparison, Dong~\cite[Theorem~6]{Dongcoset}
+gives an explicit unconditional bound of order \((\log q)^{3/2}\) for
+the least prime outside a subgroup of index at least \(q^{2/3}\), a
+condition met here since the index is at least \(p^2=q^{2/3}\).
+Corollary~\ref{cor:least} is therefore included as a demonstration of
+Vinogradov's deduction from Theorem~\ref{thm:power}, whereas the
+stronger subgroup arguments concern the initial segment only.
+
+\section{Polynomial phases and integer power sums}\label{sec:mixed}
+
+We turn to Theorem~\ref{thm:mixed}. A quadratic twist already
+illustrates the difficulty. When \(P(n)=\alpha n^2\), translation
+by \(at\) adds \(2\alpha an\,t+\alpha a^2t^2\) to the phase.
+Two representations of \(z=n/a\bmod q\) need not give the same
+coefficients. An estimate averaged over \(z\) at fixed coefficients
+could have a different exceptional set for each choice. We construct a single majorant valid for all choices.
+
+\subsection{Parameters and the correlation estimate}
+
+From here on the parameters \(k,\beta,\eta,B\) are chosen anew.
+Given \(d,\varepsilon\), put
+\begin{equation}\label{eq:parameters}
+ \begin{aligned}
+ \epsilon&=\min(\varepsilon,1/100),& D&=d(d+1)/2,& \beta&=\epsilon/(D+2),\\
+ \rho&=\beta/40,& \eta&=10\rho=\beta/4,& B&=\lfloor q^\beta\rfloor.
+ \end{aligned}
+\end{equation}
+For definiteness take
+\begin{equation}\label{eq:constants}
+ \begin{gathered}
+ J=\lceil 2/\rho\rceil,\qquad D_{\max}=2^{J+1},\qquad
+ c_0=\frac{\rho}{6D_{\max}\,2^J},\\
+ k=\lfloor 10/c_0\rfloor+1,\qquad \lambda=\frac{\rho\eta}{2J}.
+ \end{gathered}
+\end{equation}
+The reciprocal sum estimate in \sect{smooth} gives \(c_0\) independently
+of \(k\). We can therefore choose the moment order last.
+In particular \(k\rho>5\) and \(kc_0/2>5\). We let \(q\) be sufficiently
+large in terms of these fixed parameters. Bounded conductors are covered
+by increasing the constant in Theorem~\ref{thm:mixed}. We use the bounds
+\(\tau(q), C^{\omega(q)}, q/\varphi(q)=q^{o(1)}\) for fixed \(C\ge 1\),
+uniformly also when the arguments of these three functions range up
+to \(q\). Indeed, for each \(\xi>0\) and all sufficiently large primes,
+\(a+1,C,p/(p-1)\le p^{a\xi}\) for every \(a\ge1\). At the finitely
+many remaining primes a constant factor suffices. All \(o(1)\)'s
+below are as \(q\) tends to infinity with \(d,\varepsilon\) fixed.
+
+Write
+\[
+ q=q_1q_2,\qquad q_1=\prod_{p\parallel q}p,\qquad
+ U=\prod_{p^a\parallel q_2}p^{m_p},\qquad m_p=\lfloor a/2\rfloor .
+\]
+Thus \((q_1,q_2)=1\) and \(U\le q^{1/2}\). Empty products equal 1.
+Each ordered tuple \(\bt\in[1,B]^k\) of integers has mass \(B^{-k}\).
+Write \(\mu\) for this measure, always keeping the original normalization.
+We allow tuples with repeated shifts.
+Define
+\[
+ C_{\bt}(z)=\prod_{i=1}^k\chi(z+t_i),\qquad
+ f_{\bt}(Z)=\sum_{i=1}^k\frac{1}{Z+t_i}.
+\]
+As in \sect{intro}, write \(D_{\bt}(Z)=\prod_i(Z+t_i)\). For \(x\bmod U\), let
+\(\mathcal A(x)\) consist of tuples with \((\prod_i(x+t_i),q_2)=1\).
+This is well defined because every prime of \(q_2\) divides \(U\).
+A bar indicates complex conjugation and \(\E\) a uniform average
+unless a measure is specified. Put
+\[
+ K_x(\bt,\bt')=
+ \E_{\substack{z\bmod q\\z\equiv x\bmod U}}
+             C_{\bt}(z)\overline{C_{\bt'}(z)} .
+\]
+
+\begin{proposition}[Correlations on lifts]\label{prop:fiber}
+There are lists \(\G(x)\subseteq\mathcal A(x)\)
+depending only on \(x\bmod U\) such that, with
+\(\Delta(x)=\mu(\mathcal A(x)\setminus\G(x))\),
+\begin{equation}\label{eq:fiber}
+ \begin{aligned}
+ \E_{x\bmod U}\Delta(x)&\ll q^{-\lambda+o(1)},\\
+ \sup_{x\bmod U} B^{-2k}
+   \sum_{\bt,\bt'\in\G(x)}|K_x(\bt,\bt')|
+       &\ll q^{-1/2+3\eta+o(1)} .
+ \end{aligned}
+\end{equation}
+\end{proposition}
+
+The second bound allows any restriction on pairs at a fixed base.
+This is the reason for taking the absolute value \emph{after} the
+average over lifts and \emph{before} summing over pairs. We prove
+the proposition in Sections~\ref{sec:local}--\ref{sec:smooth}.
+
+\subsection{Grouping by the additive frequencies}
+
+For arbitrary \(\boldsymbol\theta\in\mathbb R^d\) set
+\[
+ W(z,\boldsymbol\theta)= B^{-1}\sum_{t=1}^B\chi(z+t)
+                e\left(\sum_{j=1}^d\theta_jt^j\right),\qquad
+ \nu(\bt)=\left(\sum_i t_i^j\right)_{1\le j\le d}.
+\]
+The frequencies \(\nu(\bt)\) are integer vectors. For example, when
+\(d=2\), the tuples \((1,4,4)\) and \((2,2,5)\) both have vector
+\((9,33)\). We keep all such coincidences. For \(x=z\bmod U\), put
+\[
+ T_{\mathbf v}(z)=B^{-k}
+     \sum_{\substack{\bt\in\G(x)\\\nu(\bt)=\mathbf v}}
+          C_{\bt}(z).
+\]
+Expansion gives, simultaneously for all \(\boldsymbol\theta\),
+\begin{equation}\label{eq:mixedpower}
+ \left|W(z,\boldsymbol\theta)^k-
+    \sum_{\mathbf v}e(\boldsymbol\theta\cdot\mathbf v)T_{\mathbf v}(z)\right|
+      \le\Delta(x).
+\end{equation}
+Indeed the omitted nonunit terms are zero and each further omission
+costs at most its mass. There are at most
+\(\prod_{j=1}^d(kB^j)=k^d B^D\) possible vectors. Define
+\(F(z)=\sum_{\mathbf v}|T_{\mathbf v}(z)|\). Cauchy's inequality and
+then expansion at fixed \(x\) give
+\begin{equation}\label{eq:Fbound}
+ \begin{aligned}
+ \E_{z\bmod q} F(z)^2
+ &\le k^d B^D\ \E_{z\bmod q}\sum_{\mathbf v}|T_{\mathbf v}(z)|^2\\
+ &= k^d B^D\ \E_{x\bmod U} B^{-2k}
+       \sum_{\substack{\bt,\bt'\in\G(x)\\
+                             \nu(\bt)=\nu(\bt')}}
+                    K_x(\bt,\bt')\\
+ &\ll q^{-1/2+D\beta+3\eta+o(1)} .
+ \end{aligned}
+\end{equation}
+The last step takes absolute values and drops the equality constraint
+in a nonnegative sum. In~\eqn{mixedpower} the deletion error is paid once, before
+Cauchy's inequality over the vectors. Thus the factor \(B^D\) applies
+only to the retained terms. Its exponent is independent of \(k\).
+
+\subsection{Transfer to the original interval}
+
+\begin{proof}[Proof of Theorem~\ref{thm:mixed} assuming Proposition~\ref{prop:fiber}]
+It suffices to handle an integer interval \(I\) of \(H\) consecutive
+integers with \(L\le H\le 2L\), \(L=\lfloor q^{1/4+\epsilon}\rfloor\).
+Indeed the original interval has at least \(L\) integers, which can be
+split into blocks of length \(L\) with the remainder appended to the
+last block. Their total size is at most \(N+1\).
+Put \(A=\lfloor H q^{-2\beta}\rfloor\), and let \(\mathcal D\) be the
+\(A'\) integers \(a\in[1,A]\) coprime to \(q\). Inclusion-exclusion gives
+\(A'=A\varphi(q)/q+O(\tau(q))\ge A q^{-o(1)}\). We have
+\begin{equation}\label{eq:range}
+ AB/H\le q^{-\beta},\qquad
+ AH\asymp q^{1/2+2\epsilon-2\beta},\qquad U\le AH<q .
+\end{equation}
+Average the translates by \(at\), \(a\in\mathcal D,\ 1\le t\le B\).
+Each translation changes the sum by at most \(2at\), by comparison of
+endpoints. Since
+\[
+ \chi(n+at)=\chi(a)\chi(n/a+t),\qquad
+ P(n+at)=P(n)+\sum_{j=1}^d \frac{a^j P^{(j)}(n)}{j!}t^j ,
+\]
+we have \(H^{-1}|\sum_{n\in I}\chi(n)e(P(n))|\le 2q^{-\beta}+Y\), where
+\[
+ Y=\frac{1}{A'H}\sum_{a\in\mathcal D,\ n\in I}
+       |W(n/a,\boldsymbol\theta(a,n))|,\qquad
+ \theta_j(a,n)=a^jP^{(j)}(n)/j!.
+\]
+There is no need to identify the phases of two representations of the
+same residue.
+
+Use the multiplicities \(\nu_V\) of Lemma~\ref{lem:spacing} for
+these ranges of \(a,n\). By Jensen's inequality and~\eqn{mixedpower},
+\[
+ Y^k\le
+ \frac{\sum_{x\bmod U}\nu_U(x)\Delta(x)}{A'H}
+ +\frac{\sum_{z\bmod q}\nu_q(z)F(z)}{A'H}.
+\]
+By Cauchy--Schwarz and~\eqn{spacing} at \(V=U\), we have
+\[
+ \frac{\sum_x \nu_U(x)\Delta(x)}{A'H}
+ \ll q^{o(1)}
+     \left(\frac{1}{U}\sum_{x\bmod U}\Delta(x)^2\right)^{1/2}
+ \ll q^{-\lambda/2+o(1)}
+\]
+by \(\Delta^2\le\Delta\), \eqn{fiber} and \(AH\ge U\).
+For the second term, use~\eqn{spacing} at \(V=q\), \eqn{Fbound}
+and \(AH<q\) to obtain
+\[
+ \frac{\sum_z \nu_q(z)F(z)}{A'H}
+ \ll q^{o(1)}
+ \left(\frac{q^{1/2+D\beta+3\eta}}{AH}\right)^{1/2}
+ \ll q^{-(\epsilon-3\eta)/2+o(1)} .
+\]
+Here \(2\epsilon-2\beta-D\beta-3\eta=\epsilon-3\eta>0\) by~\eqn{parameters}.
+Taking the fixed \(k\)-th root and adding the translation error proves
+the theorem, for example with
+\begin{equation}\label{eq:saving}
+ \delta(d,\varepsilon)=\min\{\beta/2,\ \lambda/(4k),\ (\epsilon-3\eta)/(4k)\}.
+ \qedhere
+\end{equation}
+\end{proof}
+
+\section{Complete correlations at the prime divisors}\label{sec:local}
+
+Only two complete sums over prime fields are needed. Both are
+proved in Proposition~\ref{prop:complete}. The multiplicative estimate
+applies to products of powers of linear factors with a simple zero
+or pole. The additive estimate applies to proper rational functions
+with split denominator and pole orders below \(p\). The second
+estimate will enter at the end of the differencing argument
+in \sect{smooth}.
+
+By the Chinese remainder theorem the character has primitive local
+components \(\chi_p\) modulo \(p^a\parallel q\). Otherwise it would
+factor through a smaller modulus. At fixed \(x\bmod U\), the average in
+\(K_x\) factors into independent complete averages over \(\Fp\)
+for \(p\mid q_1\) and averages over lifts of \(x_p=x\bmod p^{m_p}\)
+for \(p\mid q_2\). Write \(K_{x,p}\) for the local average at \(p\).
+Fix the least nonnegative representatives \(x_p\).
+
+\subsection{Primes occurring once}
+
+For a tuple pair set \(E\mid q_1\) equal to the product of primes
+\(p\mid q_1\) for which \emph{no} residue among the \(2k\) shifts occurs
+exactly once modulo \(p\). At other primes there is a simple zero or
+pole of \(\prod_i(Z+t_i)/\prod_i(Z+t_i')\), and the local character is
+nontrivial. Apply Proposition~\ref{prop:complete}(1) after
+canceling equal factors. Excluding even the canceled roots where a summand vanishes
+costs at most \(2k\) points. Thus the absolute value of the \(q_1\)
+part of the average satisfies
+\begin{equation}\label{eq:single}
+ \left|\prod_{p\mid q_1}K_{x,p}(\bt,\bt')\right|\le q^{o(1)} (E/q_1)^{1/2}.
+\end{equation}
+The mass of all ordered pairs with \(E>q^\eta\) is \(O(q^{-3})\).
+Indeed if some \(p\mid E\) exceeds \(B\), at most \(k\) distinct integers
+occur, costing \(O_k(B^{-k})\). Otherwise choose \(e\mid E\) with
+\(q^\eta\le e\le B\). Take a single eligible prime when possible,
+or multiply primes below \(q^\eta\) up to the first crossing, using
+\(2\eta<\beta\). For each \(p\mid e\) there are at most \(C_k p^k\)
+residue patterns since there are at most \(k\) distinct residues.
+The mass for this divisor is at most
+\(C_k^{\omega(e)} e^k(2/e)^{2k}\) by the Chinese remainder theorem.
+Indeed, each specified residue has at most \(2B/e\) representatives
+among the shifts. Summing over \(e\mid q_1\) costs
+\(q^{-k\eta+o(1)}\), which is \(O(q^{-3})\) by~\eqn{constants}.
+Both counts remain valid on every sublist with the original weights.
+
+\subsection{Higher prime powers}
+
+Suppose \(p^a\parallel q_2\), \(m=\lfloor a/2\rfloor\) and both tuples
+have unit arguments at \(x_p\). Put \(D_f=f_{\bt}-f_{\bt'}\).
+The local summand is the character of the ratio
+\(D_{\bt}(z)/D_{\bt'}(z)\). Its logarithmic derivative is \(D_f\).
+
+If \(a=2m\), the product ratio at \(x_p+p^m t\) divided by its value
+at \(x_p\) is \(1+p^m t D_f(x_p)\bmod p^{2m}\). The group
+\(1+p^m v\) is additive in \(v\bmod p^m\), and primitivity makes the
+additive multiplier a unit since \(\chi_p\) is nontrivial on the kernel
+of reduction by one digit. Thus the lift average vanishes unless
+\(D_f(x_p)=0\bmod p^m\). For \(p=2,\ a=2m+1\) average first over
+translations by \(2^{m+1}t\) at each fixed lift modulo \(2^{m+1}\).
+At either representative \(y=x_p\) or \(x_p+2^m\), the principal unit
+coordinate is linear modulo \(2^m\), with multiplier odd and
+\(D_f(y)\equiv D_f(x_p)\pmod{2^m}\). The same necessary condition
+follows. We use the trivial bound 1 when it holds.
+
+For odd \(p,\ a=2m+1\) the absolute lift average is at most
+\begin{equation}\label{eq:quadratic}
+ p^{-1/2}\ind_{D_f(x_p)=0\bmod p^m}
+  +\ind_{D_f(x_p)=0\bmod p^{m+1},\ D_f'(x_p)=0\bmod p}.
+\end{equation}
+Indeed the coordinate \(1+p^m v\mapsto v-p^m v^2/2\bmod p^{m+1}\)
+is additive by multiplication, since \(2m\ge m+1\), and bijective
+since a difference of coordinates is \(v-w\) times a unit. In this
+coordinate the multiplier \(c\) of the character is a unit, again by
+primitivity. Apply the coordinate to each translated factor and subtract
+for the denominators. Relative to \(t=0\), the character value is
+\[
+ e_{p^{m+1}}\left(c\left[tD_f(x_p)+p^m t^2D_f'(x_p)/2\right]\right).
+\]
+Summing first with \(t\bmod p\) fixed forces \(p^m\mid D_f(x_p)\).
+If \(D_f'(x_p)\) is a unit, the remaining quadratic Gauss average
+has modulus \(p^{-1/2}\). Indeed, in the square of the unnormalized
+modulus, fix the difference of the two arguments. Each nonzero
+difference gives a nonconstant linear sum, while zero gives \(p\).
+Otherwise the remaining linear average requires
+the stronger value congruence in~\eqn{quadratic}. The conjunction in the second
+indicator is unchanged by replacing \(x_p\) by \(x_p+p^m h\).
+
+\subsection{The two possible precisions}
+
+Let \(\mathcal O\) be the set of odd primes of odd exponent at least 3 in \(q\).
+In expanding~\eqn{quadratic} let \(J'\subseteq\mathcal O\) select the second terms.
+Set
+\[
+ t_p=m_p+\ind_{p\in J'},\quad
+ S_{J'}=\prod_{p^a\parallel q_2}p^{t_p},\qquad
+ w_{J'}=\prod_{p\in\mathcal O\setminus J'}p^{-1/2}.
+\]
+There are \(q^{o(1)}\) choices and
+\begin{equation}\label{eq:cost}
+ w_{J'}/S_{J'}\le \sqrt{2}\,q_2^{-1/2}.
+\end{equation}
+At exponent \(2m\) the contribution on the left is \(p^{-m}\).
+At exponent \(2m+1\) and odd \(p\) it is \(p^{-m-1/2}\) or
+\(p^{-m-1}\). At 2 with odd exponent we lose the factor \(\sqrt2\).
+It remains to make the mass of matching pairs for each choice at most
+\(q^{2\eta+o(1)}/S_{J'}\) on a common list.
+
+The difference between the two tests is visible already at \(p=7\),
+\(a=3\), \(x_p=0\). In the table, a string denotes a tuple of shifts.
+The middle columns give the two values modulo \(49\) and the two
+derivatives modulo \(7\). The last column is the squared modulus of
+the \emph{unnormalized} sum over the 49 lifts, for any primitive
+character modulo \(343\).
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+Tuples & Values & Derivatives & Squared modulus\\
+\midrule
+\(111,112\) & \(3,27\) & \(4,3\) & \(0\)\\
+\(111,123\) & \(3,10\) & \(4,0\) & \(7^3\)\\
+\(111,345\) & \(3,31\) & \(4,4\) & \(0\)\\
+\(136,222\) & \(26,26\) & \(1,1\) & \(7^4\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last two pairs agree in value and derivative modulo \(7\).
+Only the last pair agrees in value through the second digit. We
+must recognize this distinction using just the base \(x_p\), since
+a list chosen using the lift variable could alter the complete sum.
+
+\section{Nested congruence classes at large primes}\label{sec:tree}
+
+Fix \(p^a\parallel q_2\) with \(p>q^\rho\), and put
+\(m=\lfloor a/2\rfloor\), \(L_1=m+1\). We have \(a\le 1/\rho\)
+and \(L_1\le J\). In particular all degrees and orders of contact
+are fixed before \(p\) tends to infinity. A sublist below can depend
+on data at other primes. Its mass always uses the denominator \(B^k\).
+
+\subsection{Depth and precision}
+
+Depth records how many digits of the argument we have read.
+Precision records agreement of functions on the whole remaining
+ball. At depth \(j\), substitute \(x_0+p^jZ\) in each \(f_{\bt}\),
+where \(0\le x_0<p^j\) is the current representative. At the root
+\(j=0\) take \(x_0=0\). A child of digit \(y\in\{0,\ldots,p-1\}\)
+is obtained by substituting \(y+pZ\) for \(Z\) in the current
+ball variable. Its representative is \(x_0+p^j y\). At the first digit omit
+tuples with a nonunit argument.
+
+Use the product denominator \(D_{\bt}(x_0+p^jZ)\). Modulo \(p\)
+it is a nonzero polynomial at the root and a nonzero constant at
+positive depth. Two functions agree at precision \(t\) if the
+numerator of their difference over the product of the two denominators
+has all coefficients divisible by \(p^t\). Multiplication by any
+polynomial nonzero modulo \(p\) preserves the minimum coefficient
+valuation, by factoring out the common power of \(p\) and using the
+integral domain \(\Fp[Z]\). Thus one can pass to a common denominator
+for three or more functions without changing the test. These are
+nested equivalence relations, and agreement persists at each admissible
+child.
+
+At depth \(m\), expansion of each unit denominator gives
+\[
+       f(x_p+p^m Z)\equiv f(x_p)+p^m Z f'(x_p)\pmod{p^{m+1}},
+\]
+where \(f\) denotes the original function. This is a coefficientwise
+identity after clearing denominators, since \(2m\ge m+1\).
+Consequently precision \(m\) means equality of values modulo \(p^m\).
+Precision \(m+1\) requires equality of values modulo \(p^{m+1}\)
+and of derivatives modulo \(p\), exactly the second test
+in~\eqn{quadratic}.
+
+\begin{lemma}[Successive digits]\label{lem:tree}
+Start from any fixed sublist of mass \(\mu_0\). In addition to omitting
+nonunits at the first digit, one can remove tuples as a function of
+\(x_p\bmod p^m\) with mean removed mass
+\begin{equation}\label{eq:loss}
+                    O(\mu_0 p^{-\eta/(2J)}).
+\end{equation}
+At every leaf, for each \(0\le t\le L_1\), every surviving precision
+\(t\) class has mass at most
+\begin{equation}\label{eq:mass}
+              q^{o(1)}p^{-t+m\eta}(\mu_0+q^{-3}).
+\end{equation}
+\end{lemma}
+
+\subsection{Reductions at a parent node}
+
+At the root any class of positive precision has mass at most
+\begin{equation}\label{eq:root}
+                 k!(1/p+1/B)^k\le q^{-4}.
+\end{equation}
+Indeed, the residues at the simple poles of \(f_{\bt}\bmod p\)
+recover the multiset of shifts modulo \(p\), including multiplicities,
+because \(p>k\). There are at most \(k!\) orderings, and each residue
+has at most \(1+B/p\) representatives. The last bound follows from
+\(p>q^\rho\), \(\beta=40\rho\) and \(k\rho>5\).
+This absolute estimate remains valid on a sublist.
+
+At each parent of depth \(j<m\) perform all tests on the list before
+new deletions. For each \(0\le\ell<L_1\), work within one precision
+\(\ell\) class in the current ball variable. Make the choice
+\[
+ g=\begin{cases}
+      0,&\ell=0,\\
+      \text{a representative of this class},&\ell\ge1.
+    \end{cases}
+ \qquad h_f=\frac{f-g}{p^\ell}\bmod p .
+\]
+Divide the cleared numerator by \(p^\ell\) before reducing modulo \(p\).
+The distinct \(h_f\)'s have degrees at most \(2k\). Their preimages
+are precisely the precision \(\ell+1\) classes inside this class.
+
+Every reduction used for an admissible tuple is regular at the child
+digit. At positive depth all denominators are units. At the root
+and positive precision the representative has the same multiset of
+poles as the tuple by~\eqn{root}. At precision zero the choice \(g=0\)
+is important. For example, over \(\mathbb F_7\) the functions from
+\((1,1)\) and \((2,3)\) both take value \(2\) at zero. Subtracting
+the function from \((7,7)\) would introduce a pole in both reductions
+and hide the contact.
+
+Sort the reductions by the sizes of their preimages, using bins
+\([2^i,2^{i+1})\). In each bin of \(n\) distinct reductions and for
+each \(1\le u\le L_1-\ell\), discard at digit \(y\) the tuples
+whose reduction has more than \(np^{-u+\eta}\) other reductions
+in that bin sharing its regular \(u\)-jet there. Lemma~\ref{lem:deletion}
+with \(h=2k\), \(\sigma=\eta\) gives mean fractional loss
+\(O(p^{-\eta/u})=O(p^{-\eta/(2J)})\) in the bin, since preimage
+sizes vary by at most a factor of two. Take the union of the tests,
+omitting nonunits separately. For fixed \(\ell,u\), all classes
+and bins at a parent are disjoint. Conditional on earlier digits
+the next digit is uniform, and the current mass is at most \(\mu_0\).
+Summing over the bounded number of levels and tests proves~\eqn{loss}.
+
+\subsection{Controlling the mass after a precision gain}
+
+Let \(M_j(t)\) be the maximum mass of any precision
+\(t\) class at the current node. In one surviving child class at
+precision \(t\), split by the vector of parent bin indices for
+\(\ell=0,\ldots,t-1\). There are at most \(L_B=(1+k\log_2 B)^{L_1}\)
+vectors. Fix one piece and a reference tuple in it. Tuples agreeing
+with it through precision \(t\) at the parent cost at most \(M_j(t)\).
+For any other tuple in the piece let \(\ell<t\) be the greatest precision
+of their parent agreement. The two reductions at \(\ell\) are distinct
+and in the same bin of the same class. They must agree to order at
+least \(t-\ell\) at the child digit \(y\). In fact if \(P_0\) is the
+cleared difference numerator divided by \(p^\ell\), then
+\(P_0(y+pZ)\equiv0\bmod p^{t-\ell}\) coefficientwise. Its coefficient
+of \(Z^i\) is \(p^i\) times the \(i\)-th Taylor coefficient at \(y\),
+so all Taylor coefficients of indices below \(t-\ell\) vanish modulo
+\(p\). The denominators are units there.
+
+Apply the test with \(u=t-\ell\) to the reference tuple. If its bin
+contains \(n\) reductions, there are at most \(np^{-t+\ell+\eta}\)
+possible other reductions of this kind. Each has mass at most
+\(2M_j(\ell)/n\), by comparability within the bin. Their total mass
+is at most \(2p^{-t+\ell+\eta}M_j(\ell)\).
+Consequently at each child
+\begin{equation}\label{eq:recursion}
+ M_{j+1}(t)\le L_B\left(M_j(t)+
+                 2\sum_{\ell<t}p^{-t+\ell+\eta} M_j(\ell)\right).
+\end{equation}
+For \(t=0\) this holds by simple containment. The maximum of
+\(p^t M_j(t)\) grows by at most \((1+2L_1)L_Bp^\eta\) per level.
+At the root it is at most \(\mu_0+q^{-3}\) by~\eqn{root} and \(p^{L_1}\le q\).
+Since the number of levels is bounded and \(L_B^m=q^{o(1)}\), this
+proves~\eqn{mass} and Lemma~\ref{lem:tree}.\hfill\(\square\)
+
+\section{Small prime factors and the common list}\label{sec:smooth}
+
+For the primes \(p\le q^\rho\) the number of digits need not be
+bounded. We estimate the distribution of the reciprocal sums by
+Fourier inversion over the whole small-prime part. The
+needed cancellation for an individual frequency has to be independent
+of \(k\), since we will raise the estimate to the \(k\)-th power.
+
+\begin{lemma}[Short reciprocal sums]\label{lem:short}
+Suppose \(q^{10\rho}<s\le q\), every prime of \(s\) is at most
+\(q^\rho\), and \((c,s)=1\). For an arbitrary interval \(I\) of
+\(T\) consecutive integers with \(q^{35\rho}\le T\le B\), we have
+\begin{equation}\label{eq:short}
+ \frac1T\left|\sum_{\substack{n\in I\\ (n,s)=1}} e_s(c/n)\right|
+        \ll q^{-c_0}.
+\end{equation}
+\end{lemma}
+
+\subsection{Reducing the period by differencing}
+
+Multiply prime factors of \(s\), with repetitions, until the product
+\(R\) first exceeds \(q^\rho\). Then \(q^\rho<R\le q^{2\rho}\).
+Pack the remaining factors into successive blocks \(b_i\le q^{10\rho}\),
+closing a block when the next factor would not fit. Thus
+\[
+ s=R b_1\cdots b_j,\qquad j\le J,
+\]
+since every nonfinal block exceeds \(q^{9\rho}\) and
+\(1+1/(9\rho)\le J\). The blocks can share prime factors with each
+other and with \(R\).
+
+Set \(H_0=\lfloor q^\rho\rfloor\). For choices \(1\le h_i\le H_0\)
+write \(r_i=b_i h_i\). After \(\ell\) steps set
+\[
+ Q_\ell=\prod_{i\le \ell}b_i,\qquad s_\ell=s/Q_\ell,\qquad
+ c_A=\sum_{i\in A}r_i \quad (A\subseteq\{1,\ldots,\ell\}).
+\]
+Using all subsets, including the empty one, define
+\[
+ D_\ell(Z)=\prod_A(Z+c_A),\qquad
+ G_\ell(Z)=\frac1{Q_\ell}\sum_A\frac{(-1)^{|A|}}{Z+c_A}.
+\]
+In particular \(G_0=1/Z\). Write \(G_\ell=A_\ell/D_\ell\) with
+\(A_\ell\in\Z[Z]\). Indeed before division by \(Q_\ell\) the cleared
+numerator, viewed in formal shifts \(r_i\), vanishes when any \(r_i=0\)
+by pairing subsets. Hence it contains \(\prod_{i\le \ell} r_i\) as a
+factor, and \(\prod_{i\le \ell}r_i=Q_\ell\prod_{i\le \ell}h_i\). Thus no
+modular inverse of \(Q_\ell\) is needed. Pairing the terms according to
+the last index gives
+\begin{equation}\label{eq:differencing}
+ G_\ell(Z)-G_\ell(Z+b_{\ell+1}h_{\ell+1})=b_{\ell+1}G_{\ell+1}(Z).
+\end{equation}
+Use the periodic summand \(L_\ell(n)=e_{s_\ell}(cG_\ell(n))\) on
+\((D_\ell(n),s_\ell)=1\), and zero otherwise. It has period \(s_\ell\).
+
+Let \(E_\ell\) be the average over the first \(\ell\) choices of \(h_i\) of
+\(\sup_{I'}|\sum_{n\in I'}L_\ell(n)|/T\), where \(I'\) has at most \(T\)
+consecutive integers. We show
+\begin{equation}\label{eq:mean}
+                 E_\ell^2\ll H_0^{-1}+E_{\ell+1} \quad(\ell<j).
+\end{equation}
+Fix \(h_1,\ldots,h_\ell\), write \(b=b_{\ell+1}\), and let \(W\) be the product of the
+full prime powers in \(s_\ell\) whose primes are absent from \(s_{\ell+1}\).
+Then \(W\mid b\). With \(V=s_\ell/W\) we have \((W,V)=1\),
+\(V=(b/W)s_{\ell+1}\), and \(V,s_{\ell+1}\) have the same prime divisors.
+Split \(L_\ell\) by the Chinese remainder theorem into its \(W\) and \(V\)
+factors, each with its own unit indicator. The \(V\) phase is
+\(e_V(c W^{-1}G_\ell)\).
+
+Average the sum over simultaneous translations of its summand and
+interval indicator, writing it as
+\[
+ H_0^{-1}\sum_n \sum_{h=1}^{H_0}
+          \ind_{I'}(n+bh)L_\ell(n+bh).
+\]
+The \(W\) factor is common to the inner sum since \(W\mid b\). Apply
+Cauchy's inequality in \(n\), bounding this common factor by one.
+The support has length at most \(T+bH_0\le 2T\). In the expanded
+square the diagonal costs \(O(1/H_0)\) after normalization by \(T^2\).
+In an off-diagonal pair translate back by the smaller shift, writing
+\(h_{\ell+1}>0\) for the difference of the indices. The interval becomes
+an intersection of length at most \(T\). The remaining product is
+\(L_{\ell+1}\) or its conjugate. Indeed the two unit conditions combine
+to \((D_{\ell+1}(n),s_{\ell+1})=1\), and~\eqn{differencing} gives
+\[
+ e_V(cW^{-1} bG_{\ell+1}(n))
+                = e_{s_{\ell+1}}(cG_{\ell+1}(n)).
+\]
+Here \(W^{-1}b\equiv b/W\pmod V\) and \(V=(b/W)s_{\ell+1}\).
+Each positive difference occurs at most \(2H_0\) times including the two orders.
+Writing \(X_\ell\) for the normalized supremum with \(h_1,\ldots,h_\ell\)
+fixed gives
+\[
+ X_\ell(h_1,\ldots,h_\ell)^2\le \frac{2}{H_0}
+       +\frac4{H_0}\sum_{h=1}^{H_0}X_{\ell+1}(h_1,\ldots,h_\ell,h).
+\]
+Averaging over the first \(\ell\) choices and using Jensen's inequality
+proves~\eqn{mean}.
+
+For example, if the period is \(1890=2\cdot3^3\cdot5\cdot7\)
+and \(b=6\), the next period is \(315\). We remove the common
+factor of modulus \(W=2\) and keep \(V=945\). The multiplier
+\(6\cdot 2^{-1}\) reduces to \(3\) modulo \(945\), leaving
+denominator \(315\). The unit conditions still involve \(3\).
+Eliminating its whole prime power would change the correlation.
+
+\subsection{The final complete average}
+
+Since \(s_j=R\), the last supremum is bounded by the modulus of the
+complete mean plus \(R/T\). Write \(G=G_j,\ D_*=D_j\), and set
+\[
+ P_* = D_*^2 G'\in\Z[Z],\qquad
+ \Lambda=(j+1)!\prod_{i=1}^j h_i .
+\]
+The polynomial \(P_*\) has degree at most \(D_{\max}\) and leading
+coefficient \(-\Lambda\). In the expansion of \(Q_j G\) at infinity
+the coefficients of \(Z^{-1},\ldots,Z^{-j}\) vanish, and that of
+\(Z^{-j-1}\) is \(j!\prod_i r_i\). This follows by expanding the
+powers of \(c_A\) in the alternating sum, in which only monomials
+using every index can remain. Differentiate, divide by \(Q_j\), and
+use that \(D_*\) is monic. This argument also covers coinciding
+subset sums.
+
+By the Chinese remainder theorem the complete mean factors into
+local means with unit multipliers \(c_p\). For \(p^g\parallel R\)
+we claim
+\begin{equation}\label{eq:complete}
+ \left|\frac{1}{p^g}\sum_{\substack{n\bmod p^g\\p\nmid D_*(n)}}
+         e_{p^g}(c_pG(n))\right|
+           \ll_J p^{-g/(3D_{\max})}(p^g,\Lambda).
+\end{equation}
+When \(g=1\), the trivial bound suffices if \(p\mid\Lambda\) or if
+\(p\le D_{\max}\), allowing a constant depending on \(J\). Otherwise
+\(P_*\not\equiv0\bmod p\), so \(G\bmod p\) is nonconstant.
+The numerator before cancellation has degree strictly less
+than that of \(D_*\), a product of \(2^j<p\) linear factors.
+Hence the reduced function is proper with a nonempty set of finite
+poles, all in \(\Fp\) and of orders less than \(p\).
+Apply Proposition~\ref{prop:complete}(2) to \(c_p G\), omitting
+any additional zeros of \(D_*\). This gives \(O_J(p^{-1/2})\)
+for the normalized sum.
+
+\subhead{Root classes by interpolation}
+For \(g\ge2\) put \(u=\lfloor g/2\rfloor\). Average translations by
+\(p^{g-u}v\), \(v\bmod p^u\). They preserve the unit set, and on it
+\[
+ G(n+p^{g-u}v)\equiv G(n)+p^{g-u}v G'(n)\pmod{p^g}
+\]
+by expansion of the unit denominator. Orthogonality forces
+\(P_*(n)\equiv0\bmod p^u\). Let \(w\) be the minimum coefficient
+valuation of \(P_*\), so \(w\le v_p(\Lambda)\). If \(w<u\), these
+roots are in at most \(D_{\max}\) classes modulo
+\(p^b\), \(b=\lceil(u-w)/D_{\max}\rceil\). To see this, suppose
+\(D_{\max}+1\) roots \(z_i\) lie in distinct classes. With
+\(F=P_*/p^w\), Lagrange interpolation gives
+\[
+ F(Z)=\sum_i F(z_i)\prod_{a\ne i}\frac{Z-z_a}{z_i-z_a}.
+\]
+Each denominator product has valuation at most
+\(D_{\max}(b-1)<u-w\), whereas \(p^{u-w}\mid F(z_i)\).
+All coefficients would be divisible by \(p\), a contradiction.
+The root proportion is at most \(D_{\max} p^{-(u-w)/D_{\max}}\), giving~\eqn{complete}
+since \(u\ge g/3\). If \(w\ge u\) the gcd in~\eqn{complete} already makes the
+bound trivial. This proof also works at 2.
+
+Multiplying~\eqn{complete} gives a bound \(q^{o(1)}R^{-1/(3D_{\max})}(R,\Lambda)\).
+There is a simple estimate for the average loss. By independence,
+\[
+ \E_{\mathbf h}(R,\Lambda)
+ \le (j+1)!\prod_{i=1}^j\E_{h_i}(R,h_i)
+ \le (j+1)!\tau(R)^j=q^{o(1)} ,
+\]
+because \(\sum_{e\mid R} e\lfloor H_0/e\rfloor/H_0\le\tau(R)\).
+Consequently \(E_j\ll q^{-\rho/(3D_{\max})+o(1)}+q^{-33\rho}\).
+Since \(H_0^{-1}\ll q^{-\rho}\), iterating~\eqn{mean} gives
+\[
+       E_0\ll q^{-\rho/(3D_{\max}2^j)+o(1)}
+             \ll q^{-c_0}
+\]
+by \(j\le J\) and~\eqn{constants}. This proves Lemma~\ref{lem:short}.\hfill\(\square\)
+
+\subsection{Concentration of reciprocal sums}
+
+\begin{lemma}\label{lem:concentration}
+
+Let \(S\le q\) be supported on primes at most \(q^\rho\). For any
+integer \(x_*\) and any \(v\bmod S\) we have
+\begin{equation}\label{eq:concentration}
+ \mu\{\bt:(D_{\bt}(x_*),S)=1,
+             f_{\bt}(x_*)=v\bmod S\}
+ \le q^{\eta+o(1)}/S+q^{-4}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For \(S=1\) this is immediate. Otherwise apply additive orthogonality,
+which bounds the left side by
+\[
+ \frac1S\sum_{a\bmod S}
+ \left| B^{-1}\sum_{\substack{1\le t\le B\\ (x_*+t,S)=1}}
+                               e_S(a/(x_*+t))\right|^k.
+\]
+There are at most \(q^\eta\tau(S)\) frequencies with reduced denominator
+\(s=S/(S,a)\le q^\eta\), for which the inner mean is at most 1.
+For a larger \(s\), write the phase as \(e_s(c/(x_*+t))\) with
+\((c,s)=1\). Impose the remaining unit conditions by inclusion-exclusion
+over squarefree divisors \(e\) supported on primes of \(S\) absent from
+\(s\). For \(e\le q^{4\rho}\), substituting \(x_*+t=en\) leaves a unit
+multiplier \(ce^{-1}\bmod s\) and an interval of length between
+\(q^{35\rho}\) and \(B\) for sufficiently large \(q\), since
+\(B=\lfloor q^{40\rho}\rfloor\). Apply~\eqn{short}. Larger \(e\) cost at most
+\(q^{-4\rho}+1/B\) individually after normalization. Summing over
+\(q^{o(1)}\) divisors gives a bound \(q^{-c_0/2}\) for the inner mean
+at each large denominator. Now \(kc_0/2>5\) proves~\eqn{concentration}.
+\end{proof}
+
+\subsection{Assembling the common list}
+
+\begin{proof}[Proof of Proposition~\ref{prop:fiber}]
+
+Fix \(J'\subseteq\mathcal O\) from \sect{local}. At each base start with all
+tuples, first imposing the unit restrictions at the small primes of
+\(q_2\). Let \(S\) be the part of \(S_{J'}\) on primes \(p\le q^\rho\).
+Choose \(x_*\bmod S\) by \(x_*\equiv x_p\bmod p^{t_p}\) for these primes,
+using the representatives fixed in \sect{local}. Even for \(t_p=m_p+1\) this
+choice depends only on the base. Partition by \(f_{\bt}(x_*)\bmod S\).
+For the second term of~\eqn{quadratic} this retains a necessary condition, as we
+may forget the derivative restriction when counting pairs from above.
+By~\eqn{concentration} the maximum class mass is at most \(q^{\eta+o(1)}/S+q^{-4}\).
+
+Next expose the large primes of \(q_2\) in a fixed order. In \emph{each}
+current class apply Lemma~\ref{lem:tree}, imposing units, making the additional
+deletions and partitioning by the resulting precision \(t_p\) classes.
+In the uniform average over \(x\bmod U\), conditional on all previously
+exposed components the next base component is uniform, and the current
+classes are fixed. Thus~\eqn{loss} costs in total \(O(p^{-\eta/(2J)})\) in
+mean mass at this step, since the class masses sum to at most one.
+There are at most \(1/\rho\) such primes. We have used independence
+only in the complete base average.
+
+For the mass bound let \(P_1\) be the product of prime powers imposed so
+far, initially \(S\), and \(M(P_1)\) the greatest current class mass.
+By~\eqn{mass},
+\[
+ (P_1 p^{t_p}) M(P_1 p^{t_p})
+    \le q^{o(1)} p^{m_p\eta}
+             \big(P_1 M(P_1)+P_1 q^{-3}\big).
+\]
+Since \(P_1\le S_{J'}\le q\), the additive increment inside the
+parentheses is at most \(q^{-2}\). There are boundedly many steps,
+and \(\prod p^{m_p\eta}\le U^\eta\le q^{\eta/2}\). Starting from
+\eqn{concentration} gives
+\begin{equation}\label{eq:classes}
+                  M(S_{J'})\le q^{2\eta+o(1)}/S_{J'} .
+\end{equation}
+Any surviving pair satisfying the necessary local tests for \(J'\)
+lies in a common class. Indeed, the small-prime values agree, and at
+each large prime the two tuples in the same parent class pass into
+the same precision \(t_p\) class by the terminal expansion in
+\sect{tree}. Summing the squares of class masses costs at most the right
+side of~\eqn{classes}, since their sum is at most one.
+
+Intersect the surviving lists for all \(J'\) to form \(\G(x)\).
+This preserves each pair bound. For tuples in \(\mathcal A(x)\), any
+loss is an additional deletion, so summing~\eqn{loss} over the steps and the
+\(q^{o(1)}\) choices gives the first estimate in~\eqn{fiber}, since
+\(p>q^\rho\). Finally charge pairs with \(E>q^\eta\) trivially by \sect{local}.
+For the remaining pairs use~\eqn{single}, expand the local upper bounds in
+\eqn{quadratic} and apply~\eqn{classes} for each choice. Uniformly at every base the
+absolute correlation sum in~\eqn{fiber} is at most
+\[
+ O(q^{-3})+
+ q_1^{-1/2}q^{\eta/2+o(1)}
+      \sum_{J'\subseteq\mathcal O}w_{J'}\,
+                  \frac{q^{2\eta+o(1)}}{S_{J'}}
+       \ll q^{-1/2+3\eta+o(1)}
+\]
+by~\eqn{cost}. This proves~\eqn{fiber}, and hence Theorem~\ref{thm:mixed}.
+\end{proof}
+
+\section{Scope of the estimates}\label{sec:scope}
+
+The two proofs use different information even at \(p^3\). Let \(m_{a,v}\)
+be the positive tuple mass in the surviving jet class \((a,v)\) of
+\sect{lifts}, and put \(m_a=\sum_v m_{a,v}\), \(M_x=\sum_a m_a\).
+For two tuples with the same \(a\) and different \(v\)'s, the normalized
+correlation has modulus exactly \(p^{-1/2}\) by the calculation
+in \sect{local}. These pairs alone contribute
+\[
+ p^{-1/2}\left(\sum_a m_a^2-\sum_{a,v}m_{a,v}^2\right)
+ \ge p^{-1/2}\big(M_x^2/p-O(p^{-2+\beta})\big)
+\]
+to the sum of absolute correlations, with \(\beta\) as in \sect{lifts}.
+The mean of \(1-M_x\) is \(O(p^{-\beta/2}+k/p)\) by~\eqn{basecost}
+and the union bound for poles. Thus for a proportion \(1-o(1)\) of bases the contribution
+is \(\gg p^{-3/2}\). The loss from taking absolute values persists
+even with good control of multiple contacts. Theorem~\ref{thm:power}
+avoids it by retaining the quadratic phase in~\eqn{spectrum}.
+
+\subhead{Primes and prime squares}
+A uniform power saving below \(q^{1/4}\) remains open here for
+\(q=p\) and \(q=p^2\). For a square, the lift is linear, with
+\(\chi(x+b+pt)=\chi(x+b)e_p(ct/(x+b))\) on units.
+Even perfectly flat absolute masses on the frequency side can allow
+one large lift per base. For instance
+\(\mu_x(a)=p^{-1}e_p(-ct_xa)\) has transform at \(ct\) equal to
+\(\ind_{t=t_x}\) for any choice of \(t_x\). Already \(p\) exceptional
+residues exceed the available number \(AH\) of pairs when
+\(H<\sqrt p\) and \(A\le H\). This example concerns the information
+in the mass bounds alone. It makes no assertion that such masses are
+realized by characters. For \(q=p\) there is no lift digit.
+
+\subhead{Other moduli and twists}
+Theorem~\ref{thm:power} does not give a uniform sub-quarter estimate
+for products of different prime powers. It treats the untwisted sum,
+whereas Theorem~\ref{thm:mixed} assumes \(N\ge q^{1/4+\varepsilon}\).
+For primitive characters modulo \(q=p^3\) or \(p^4\), a question
+left here is whether one can choose \(\delta,\eta>0\) independent
+of \(d\) so that \(|S_\chi(M,N;P)|\ll_d Nq^{-\eta}\) whenever
+\(N\ge q^{1/4-\delta}\) and \(\deg P\le d\).
+The integer power sums in \sect{mixed} encode
+the additive phase. They do not remove the dependence on \(a\) in,
+for example,
+\[
+ \chi\big((n+at)^2+c\big)=
+      \chi(a)^2\chi\big((z+t)^2+c/a^2\big),\qquad z=n/a\bmod q .
+\]
+Thus the result leaves the corresponding nonlinear character arguments
+outside its scope.
+
+\subhead{Finite checks}
+The accompanying program checks exponent inequalities, moment
+expansions and incidence counts in finite examples. It compares
+the lift formulas for cubes and fourth powers with enumerated
+characters and checks the projection of the lifted frequencies.
+It computes~\eqn{det} by rational elimination and tests~\eqn{square}
+on two choices of lifts at \(p=5,7,11\). For the mixed estimate it
+checks digit refinements, local averages, changes of period, and
+grouping by power sums. It also compares the coefficients
+of \(T\) and \(T^2\) in \(TL'(T)/L(T)\) in Appendix~\ref{sec:complete} with
+trace and norm computations over quadratic extensions. These checks
+test identities at small parameters. The uniform bounds, the deductions
+from large energy, and the argument over all extensions are proved
+analytically.
+
+\appendix
+\section{Two complete sums over a prime field}\label{sec:complete}
+
+For clarity we give a self-contained proof of the special cases of
+the Weil bounds required in Sections~\ref{sec:local} and~\ref{sec:smooth}.
+Every finite zero or pole used to define the multiplicative sum is
+rational over \(\Fp\), and every pole in the additive sum is a
+finite rational point. This lets us compute the degree bound for a
+generating polynomial by elementary congruences. The other part of
+the proof is a point count by the auxiliary polynomial method of
+Stepanov~\cite{Step}. That count can afford constants depending on
+\(p\) and the character order. Passing through all extensions removes
+this dependence. For the classical general theory see
+Weil~\cite{Weil}, Bombieri~\cite{Bom} and Iwaniec--Kowalski~\cite[Ch.~11]{IK}.
+
+\begin{proposition}\label{prop:complete}
+Let \(D\subseteq\Fp\) be nonempty and \(U=\Fp\setminus D\).
+The following two estimates hold.
+\begin{enumerate}
+\item Suppose \(R(X)=c\prod_{a\in D}(X-a)^{m_a}\) with
+\(c\in\Fp^\times\), nonzero integers \(m_a\), and \(|m_a|=1\)
+for at least one \(a\). For any nontrivial multiplicative character
+\(\psi\) of \(\Fp^\times\),
+\[
+ \left|\sum_{x\in U}\psi(R(x))\right|\le (|D|-1)\sqrt p .
+\]
+\item Suppose
+\(R(X)=c+\sum_{a\in D}\sum_{j=1}^{r_a}c_{a,j}(X-a)^{-j}\)
+over \(\Fp\), where \(1\le r_a<p\) and \(c_{a,r_a}\ne0\).
+Then
+\[
+ \left|\sum_{x\in U}e_p(R(x))\right|
+ \le\left(\sum_{a\in D}(r_a+1)-1\right)\sqrt p .
+\]
+\end{enumerate}
+\end{proposition}
+
+\subsection{An elementary polynomial for the extension sums}
+
+Write \(Q=p^n\), \(k=\mathbb F_Q\) and \(U_n=k\setminus D\).
+Let \(S_n\) be the corresponding sum over \(U_n\), using
+\(\psi(\operatorname{N}_{k/\Fp} R(x))\) or
+\(e_p(\operatorname{Tr}_{k/\Fp}R(x))\).
+Here the norm and trace are the product and sum over \(x\mapsto x^{p^j}\),
+\(0\le j<n\), applied to the argument. We recall the elementary facts
+needed below. The roots of \(X^Q-X\) in an algebraic closure form a
+field of size \(Q\) by the Frobenius identity and separability.
+The orbit of a root of an irreducible polynomial of degree \(d\)
+over \(\Fp\) under Frobenius has length \(d\), since the orbit
+polynomial is fixed by Frobenius and divides the given polynomial.
+Thus the root belongs to \(k\) exactly when \(d\mid n\).
+The trace is onto by linearity and the nonzero trace polynomial
+of degree \(p^{n-1}<Q\). The norm \(z\mapsto z^{(Q-1)/(p-1)}\)
+is onto on units since its kernel has at most \((Q-1)/(p-1)\) elements.
+
+For a monic \(A\in\Fp[X]\) define \(\omega(A)=0\) if \(A\)
+vanishes at a point of \(D\). Otherwise, over its roots \(\alpha\)
+with multiplicity, put
+\[
+ \omega(A)=\psi\left(\prod_\alpha R(\alpha)\right)
+ \quad\text{or}\quad
+ \omega(A)=e_p\left(\sum_\alpha R(\alpha)\right),
+\]
+respectively. These arguments are in \(\Fp\) by Frobenius invariance.
+The weights are multiplicative. Define a formal series
+\[
+ L(T)=\sum_{A\ \mathrm{monic}}\omega(A)T^{\deg A}
+     =\prod_{P\ \mathrm{monic\ irreducible}}
+          (1-\omega(P)T^{\deg P})^{-1}.
+\]
+The coefficient of \(T^n\) in \(TL'(T)/L(T)\) is \(S_n\).
+Indeed a degree-\(d\) irreducible with \(d\mid n\) contributes
+\(d\,\omega(P)^{n/d}\), from its \(d\) roots with the orbit
+repeated \(n/d\) times in the norm or trace.
+
+We claim \(L\) is a polynomial of degree less than \(h\), where
+\(h=|D|\) in the first case and \(h=\sum_a(r_a+1)\) in the second.
+In the first case \(\prod_\alpha R(\alpha)\) equals
+\[
+ \left(c(-1)^{\sum_a m_a}\right)^{\deg A}\prod_{a\in D}A(a)^{m_a}.
+\]
+Apart from a degree factor the weight is a character of the units
+modulo \(\prod_a(X-a)\), nontrivial by the simple exponent and
+the Chinese remainder theorem.
+
+In the second case use
+\[
+ [T^{j-1}]\left(-\frac{A'(a+T)}{A(a+T)}\right)
+                 =\sum_\alpha(\alpha-a)^{-j}.
+\]
+The nonconstant part of the phase is therefore an additive function
+of the multiplicative residue of \(A\) modulo
+\(\prod_a(X-a)^{r_a+1}\). Its exponential is nontrivial. At one
+point \(a\), prescribe \(A(a+T)\equiv1+tT^{r_a}\bmod T^{r_a+1}\)
+and prescribe \(1\) at the other components. The phase apart from
+its degree term is then \(-r_a c_{a,r_a}t\).
+In either case the modulus has degree \(h\), and at any fixed
+degree \(b\ge h\) each residue is attained by exactly \(p^{b-h}\)
+monic polynomials, by division with remainder. Summing the nontrivial
+character over the units gives zero, as claimed.
+
+Write \(L(T)=\prod_{\nu=1}^l(1-\alpha_\nu T)\), \(l<h\).
+It follows that \(S_n=-\sum_\nu\alpha_\nu^n\).
+It suffices to show, for fixed \(p,R,\psi\) as applicable, that
+\begin{equation}\label{eq:extension}
+ |S_n|=O_{p,R}(\sqrt Q)\qquad(n\to\infty).
+\end{equation}
+Indeed the series for \(TL'/L\) then converges in \(|T|<p^{-1/2}\),
+where the logarithmic derivative can have no pole. A zero of
+\(L\) there would give a pole even with repeated roots, since
+\(L(0)=1\). Thus \(|\alpha_\nu|\le\sqrt p\), and \(n=1\)
+gives the stated estimates.
+
+\subsection{A uniform count for the twists}
+
+In the multiplicative case let \(m>1\) be the order of \(\psi\).
+We may replace \(R\) by \(1/R\) and \(\psi\) by its inverse to
+arrange a simple zero at \(a\in D\). In the additive case take \(m=p\) and fix any \(a\in D\).
+We count points on the respective families of curves
+\[
+ Y^m=\lambda R(X)\quad(\lambda\in k^\times),\qquad
+ Y^p-Y=R(X)+\lambda\quad(\lambda\in k).
+\]
+For either equation let \(N_\lambda\) count solutions with
+\(X\in U_n,\ Y\in k\). We will show
+\begin{equation}\label{eq:points}
+ N_\lambda\le Q+O_{p,R}(\sqrt Q)
+\end{equation}
+uniformly in the twist \(\lambda\).
+
+Here is why an upper bound suffices. In the first case
+\(\psi\circ\operatorname N\) has order \(m\) and kernel the \(m\)-th
+powers in \(k^\times\). Indeed \(m\mid p-1\), so \(Y^m-1\) splits
+with \(m\) roots in \(\Fp\), and the two subgroups have equal index.
+In the second case \(Y\mapsto Y^p-Y\) has kernel \(\Fp\) and image
+the trace-zero subgroup, by counting and telescoping. Thus the
+\(m\) possible fibers of the character on \(R(x)\) have sizes
+\(N_\lambda/m\) for appropriate twists. Their total is \(Q-|D|\).
+Applying the upper bound to the other \(m-1\) fibers also bounds
+each from below. Every size is \(Q/m+O_{p,R}(\sqrt Q)\), giving
+\eqn{extension} on summing against the \(m\)-th roots of unity.
+
+\subsection{Independence at a zero or pole}
+
+We need many independent functions for which vanishing to high
+order at all rational points costs few linear conditions.
+A valuation gives independence. The expansion of a \(Q\)-th
+power has no terms of orders \(1,\ldots,Q-1\), which reduces
+the number of conditions.
+
+Let \(y\) be the class of \(Y\) in the algebra over \(k(X)\)
+defined by the chosen monic equation. Write \(y^m=F(X)\) in the
+first case and \(y^m=y+F(X)\) in the second, with \(F\) the
+corresponding twisted right side. Put \(b=\ord_a F\), so \(b=1\)
+or \(b=-r_a\), respectively. In both cases \((b,m)=1\).
+For a nonzero reduced expression define
+\[
+ w\left(\sum_{j=0}^{m-1}g_j(X)y^j\right)
+   =\min_{g_j\ne0}\{m\ord_a(g_j)+jb\}.
+\]
+The minimum is unique by reduction modulo \(m\). This weight is
+additive under multiplication. In multiplying two reduced expressions
+the product of the two terms of smallest weight is uniquely smallest
+before reduction. Replacing \(y^m\) by \(F\) preserves its weight.
+In the second case the extra term \(y\) has strictly larger weight
+since \(b>mb\). Thus the smallest term survives reduction. This
+also proves the algebra is a domain, hence a field by finite
+dimensionality. A sum with a unique term of lowest weight cannot
+vanish.
+
+Set \(A=\lfloor Q/(2m)\rfloor\), \(B=\lfloor\sqrt Q\rfloor\),
+\(z=X-a\). We seek an auxiliary function
+\begin{equation}\label{eq:auxiliary}
+ \Phi=\sum_{\substack{0\le i<A,\ 0\le k'<B\\0\le j,l'<m}}
+      c_{ij k'l'} z^i y^j (z^{k'}y^{l'})^Q,\qquad c_{ij k'l'}\in k .
+\end{equation}
+These \(m^2AB\) terms are linearly independent over \(k\) for large
+\(Q\). For fixed \(i,j\) the grouped coefficient of \(z^iy^j\)
+is a \(Q\)-th power, nonzero for a nonzero coefficient vector by
+the reduced basis \(1,y,\ldots,y^{m-1}\). Its weight is divisible
+by \(Q\). The integers \(mi+jb\) are distinct, and their spread
+is at most \(m(A-1)+(m-1)|b|<Q\). Thus the nonzero groups have
+different weights modulo \(Q\), as required.
+
+\subsection{High-order vanishing and the degree count}
+
+Substitute \(X+T\) for \(X\) and lift \(y\) to the solution \(y(T)\)
+in formal series with \(y(0)=y\). In the first case write
+\(y(T)=yV(T)\) with \(V(0)=1\),
+\(V(T)^m=F(X+T)/F(X)\). The coefficients are determined successively
+by division by \(m\). In the second case use the convergent formal
+expression
+\[
+ y(T)=y-\sum_{v\ge0}\big(F(X+T)-F(X)\big)^{p^v}.
+\]
+The formulas specialize at each point being counted and at every
+conjugate above its abscissa.
+
+We give details of the degree cost of coefficient extraction. There
+is a polynomial \(D_0(X)\), nonzero on \(U_n\), of bounded degree
+in terms of \(R\), such that for \(j,l'<m\) the coefficients of
+\[
+ D_0^{t+1}\, z^{k'} y^{l'}[T^t]\big((z+T)^i y(T)^j\big)
+\]
+in the reduced basis are polynomials of degree at most
+\(i+k'+C(t+1)\), with \(C\) depending only on \(p,R\).
+Indeed write \(F=P_0/Q_0\) in lowest terms. Use \(D_0=P_0Q_0\)
+in the first case and \(D_0=Q_0^2\) in the second. At order \(t\ge1\)
+the coefficients of \(F(X+T)/F(X)\) or \(F(X+T)-F(X)\),
+respectively, have denominator dividing \(D_0^t\) and numerator
+degree \(O_R(t)\) over that denominator. This follows by expanding
+the reciprocal of \(Q_0(X+T)\) geometrically about \(Q_0(X)\).
+In the ratio, one factor \(Q_0(X)\) cancels. In the difference
+the denominator \(Q_0^{t+1}\) divides \(Q_0^{2t}\).
+The linear degree bound persists under products with total index
+\(t\), hence under the recursion for \(V\) and the Frobenius powers
+in the second formula. Finally the degree in \(y\) is at most
+\(2m-2\) before reduction, so one extra denominator factor suffices
+after substituting the equation for \(y^m\).
+
+Let \(\mathcal{M}=mB-C_0\) for a fixed large integer \(C_0\) to be chosen.
+For large \(Q\) we have \(0<\mathcal{M}<Q\).
+At a \(k\)-rational solution the \(Q\)-th powers in~\eqn{auxiliary}
+reduce to \(z^{k'}y^{l'}\) modulo \(T^Q\).
+For \(0\le t<\mathcal{M}\) we impose
+the following identities in the function field, with the indices
+as in~\eqn{auxiliary}.
+\[
+ \sum_{i,j,k',l'} c_{ij k'l'} z^{k'} y^{l'}
+       [T^t]\big((z+T)^i y(T)^j\big)=0 .
+\]
+They force the first \(\mathcal{M}\) coefficients of the expansion of \(\Phi\)
+to vanish at every rational solution. By the degree bound, after increasing
+\(C\) if necessary, there are at most
+\(m\mathcal{M}(A+B+C(\mathcal{M}+1))\) homogeneous linear conditions in total.
+This is smaller than \(m^2AB\) when
+\[
+ C_0 A>\mathcal{M}(B+C(\mathcal{M}+1)).
+\]
+Such a fixed \(C_0\) exists since \(A\sim Q/(2m)\) and
+\(\mathcal{M}\le m\sqrt Q\). We get a nonzero \(\Phi\) by independence,
+vanishing to order at least \(\mathcal{M}\) at all the counted points.
+
+Take the product of \(\Phi\) over the \(m\) substitutions
+\(y\mapsto\zeta y\) for \(\zeta^m=1\), or \(y\mapsto y+c\)
+for \(c\in\Fp\), as appropriate. It is nonzero and belongs to
+\(k(X)\), by symmetry in the roots of the defining equation.
+As a polynomial in \(X,y\) before reduction the product has
+\(X\)-degree at most \(m(A+QB)\) and \(y\)-degree at most
+\(m(m-1)(1+Q)\). Each reduction of a power of \(y\) lowers its
+degree by at least one and costs at most one factor of \(Q_0\)
+in the denominator. Thus over a common denominator \(Q_0^{O_m(Q)}\)
+the numerator has degree at most \(m(A+QB)+O_{p,R}(Q)\).
+The denominator is nonzero at each counted abscissa. At such an
+abscissa all \(m\) roots are distinct and rational, and the product
+of the corresponding local series has order at least \(m\mathcal{M}\).
+Counting numerator zeros with multiplicity yields
+\[
+ \mathcal{M} N_\lambda\le m(A+QB)+O_{p,R}(Q).
+\]
+As \(\mathcal{M}=mB-C_0\) and \(B\sim\sqrt Q\), this gives~\eqn{points}
+and proves Proposition~\ref{prop:complete}.\hfill\(\square\)
+
+\phantomsection
+\addcontentsline{toc}{section}{Author contributions and use of AI}
+\section*{Author contributions and use of AI}
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{B86b}
+\small
+\setlength{\itemsep}{5pt plus 1pt minus 1pt}
+\setlength{\parsep}{0pt}
+\interlinepenalty=10000
+
+\bibitem[BS]{BS}
+W.~D. Banks and I.~E. Shparlinski,
+\href{https://doi.org/10.1007/s11854-019-0060-4}{Bounds on short character sums and \(L\)-functions with characters to a powerful modulus},
+\emph{J. Anal. Math.} \textbf{139} (2019), no.~1, 239--263.
+
+\bibitem[Bo]{Bom}
+E.~Bombieri,
+\href{https://doi.org/10.2307/2373048}{On exponential sums in finite fields},
+\emph{Amer. J. Math.} \textbf{88} (1966), no.~1, 71--105.
+
+\bibitem[BFKS]{BFKS}
+J.~Bourgain, K.~Ford, S.~V. Konyagin and I.~E. Shparlinski,
+\href{https://doi.org/10.1307/mmj/1281531459}{On the divisibility of Fermat quotients},
+\emph{Michigan Math. J.} \textbf{59} (2010), no.~2, 313--328.
+
+\bibitem[BKT]{BKT}
+J.~Bourgain, N.~Katz and T.~Tao,
+\href{https://doi.org/10.1007/s00039-004-0451-1}{A sum-product estimate in finite fields, and applications},
+\emph{Geom. Funct. Anal.} \textbf{14} (2004), no.~1, 27--57.
+
+\bibitem[B57]{B57}
+D.~A. Burgess,
+\href{https://doi.org/10.1112/S0025579300001157}{The distribution of quadratic residues and non-residues},
+\emph{Mathematika} \textbf{4} (1957), no.~2, 106--112.
+
+\bibitem[B62a]{B62a}
+D.~A. Burgess,
+\href{https://doi.org/10.1112/plms/s3-12.1.179}{On character sums and primitive roots},
+\emph{Proc. London Math. Soc.} (3) \textbf{12} (1962), no.~1, 179--192.
+
+\bibitem[B62b]{B62}
+D.~A. Burgess,
+\href{https://doi.org/10.1112/plms/s3-12.1.193}{On character sums and \(L\)-series},
+\emph{Proc. London Math. Soc.} (3) \textbf{12} (1962), no.~1, 193--206.
+
+\bibitem[B63]{B63}
+D.~A. Burgess,
+\href{https://doi.org/10.1112/plms/s3-13.1.524}{On character sums and \(L\)-series. II},
+\emph{Proc. London Math. Soc.} (3) \textbf{13} (1963), no.~1, 524--536.
+
+\bibitem[B86a]{Bpower}
+D.~A. Burgess,
+\href{https://doi.org/10.1112/plms/s3-52.2.215}{Estimation of character sums modulo a power of a prime},
+\emph{Proc. London Math. Soc.} (3) \textbf{52} (1986), no.~2, 215--235.
+
+\bibitem[B86b]{B86}
+D.~A. Burgess,
+\href{https://doi.org/10.1112/jlms/s2-33.2.219}{The character sum estimate with \(r=3\)},
+\emph{J. London Math. Soc.} (2) \textbf{33} (1986), no.~2, 219--226.
+
+\bibitem[C]{Chang}
+M.-C. Chang,
+\href{https://doi.org/10.1007/s11854-014-0012-y}{Short character sums for composite moduli},
+\emph{J. Anal. Math.} \textbf{123} (2014), no.~1, 1--33.
+
+\bibitem[CGZ]{CGZ}
+T.~Cochrane, A.~Granville and J.~Zheng,
+Mixed incomplete character sums of rational functions with smooth moduli,
+\href{https://arxiv.org/abs/2601.10927}{arXiv:2601.10927} (2026).
+
+\bibitem[D1]{Dong}
+Zikang Dong,
+\href{https://hexagonmath.org/2612.11203v1}{Sharp logarithmic means and quantitative bounds for character sums},
+Hexagon preprint 2612.11203v1, 29 December 2026.
+
+\bibitem[D2]{Dongcoset}
+Zikang Dong,
+\href{https://hexagonmath.org/2612.12341v1}{Small primes in cosets, subgroup non-residues and bounds for \(L\)-functions on \(\operatorname{Re}s=1\)},
+Hexagon preprint 2612.12341v1, 30 December 2026.
+
+\bibitem[ESZ]{ESZ}
+J.~S. Ellenberg, J.~Solymosi and J.~Zahl,
+\href{https://doi.org/10.19086/da990}{New bounds on curve tangencies and orthogonalities},
+\emph{Discrete Anal.} (2016), Paper No.~18, 22~pp.
+
+\bibitem[FI93]{FI93}
+J.~B. Friedlander and H.~Iwaniec,
+\href{https://doi.org/10.1090/S0002-9939-1993-1152276-X}{Estimates for character sums},
+\emph{Proc. Amer. Math. Soc.} \textbf{119} (1993), no.~2, 365--372.
+
+\bibitem[G]{Gal}
+P.~X. Gallagher,
+\href{https://doi.org/10.1007/BF01425492}{Primes in progressions to prime-power modulus},
+\emph{Invent. Math.} \textbf{16} (1972), no.~3, 191--201.
+
+\bibitem[GR90]{GR90}
+S.~W. Graham and C.~J. Ringrose,
+\href{https://doi.org/10.1007/978-1-4612-3464-7_18}{Lower bounds for least quadratic non-residues},
+in \emph{Analytic Number Theory (Allerton Park, IL, 1989)},
+Progr. Math. \textbf{85}, Birkh\"auser, Boston, 1990, pp.~269--309.
+
+\bibitem[HB78]{HB78}
+D.~R. Heath-Brown,
+\href{https://doi.org/10.1007/BF01578069}{Hybrid bounds for Dirichlet \(L\)-functions},
+\emph{Invent. Math.} \textbf{47} (1978), no.~2, 149--170.
+
+\bibitem[HP]{HP}
+D.~R. Heath-Brown and L.~B. Pierce,
+\href{https://doi.org/10.1112/jlms/jdv009}{Burgess bounds for short mixed character sums},
+\emph{J. London Math. Soc.} (2) \textbf{91} (2015), no.~3, 693--708.
+
+\bibitem[H]{Hil}
+A.~Hildebrand,
+A note on Burgess' character sum estimate,
+\emph{C. R. Math. Rep. Acad. Sci. Canada} \textbf{8} (1986), no.~1, 35--38.
+
+\bibitem[I]{Iw}
+H.~Iwaniec,
+\href{https://doi.org/10.1007/BF01405163}{On zeros of Dirichlet's \(L\)-series},
+\emph{Invent. Math.} \textbf{23} (1974), no.~2, 97--104.
+
+\bibitem[IK]{IK}
+H.~Iwaniec and E.~Kowalski,
+\href{https://doi.org/10.1090/coll/053}{\emph{Analytic Number Theory}},
+American Mathematical Society Colloquium Publications \textbf{53},
+American Mathematical Society, Providence, RI, 2004.
+
+\bibitem[K14]{KerrMix}
+B.~Kerr,
+Some mixed character sums,
+\href{https://arxiv.org/abs/1410.3587}{arXiv:1410.3587} (2014).
+
+\bibitem[K]{Kerr}
+B.~Kerr,
+Moments of character sums to composite modulus,
+\href{https://arxiv.org/abs/1904.04578}{arXiv:1904.04578} (2019).
+
+\bibitem[L]{Li}
+Huixi Li,
+\href{https://hexagonmath.org/2612.07415v1}{Short character sums for arbitrary moduli},
+Hexagon preprint 2612.07415v1, 24 December 2026.
+
+\bibitem[MM]{MM}
+S.~Mansfield and A.~Mudgal,
+\href{https://doi.org/10.1093/qmath/haae041}{A quadratic Vinogradov mean value theorem in finite fields},
+\emph{Q. J. Math.} \textbf{75} (2024), no.~3, 1007--1029.
+
+\bibitem[Me]{Meng}
+X.~Meng,
+\href{https://doi.org/10.1007/s10114-005-0591-8}{On mean values of character sums},
+\emph{Acta Math. Sin. (Engl. Ser.)} \textbf{22} (2006), no.~6, 1791--1800.
+
+\bibitem[M]{Mil}
+Djordje Mili\'cevi\'c,
+\href{https://doi.org/10.1112/S0010437X15007381}{Sub-Weyl subconvexity for Dirichlet \(L\)-functions to prime power moduli},
+\emph{Compos. Math.} \textbf{152} (2016), no.~4, 825--875. \href{https://arxiv.org/abs/1407.4100}{arXiv:1407.4100}.
+
+\bibitem[Pe]{Pet}
+G.~Petridis,
+\href{https://doi.org/10.1007/s00493-012-2818-5}{New proofs of Pl\"unnecke-type estimates for product sets in groups},
+\emph{Combinatorica} \textbf{32} (2012), no.~6, 721--733.
+
+\bibitem[Pi]{Pmix}
+L.~B. Pierce,
+\href{https://arxiv.org/abs/2002.03435}{Burgess bounds for short character sums evaluated at forms II: the mixed case},
+\emph{Riv. Mat. Univ. Parma} (N.S.) \textbf{12} (2021), no.~1, 151--179.
+
+\bibitem[PX]{PX}
+L.~B. Pierce and J.~Xu,
+\href{https://doi.org/10.2140/ant.2020.14.1911}{Burgess bounds for short character sums evaluated at forms},
+\emph{Algebra Number Theory} \textbf{14} (2020), no.~7, 1911--1951.
+
+\bibitem[Po]{Post}
+A.~G. Postnikov,
+\href{https://www.mathnet.ru/eng/im3519}{On the sum of characters with respect to a modulus equal to a power of a prime number},
+\emph{Izv. Akad. Nauk SSSR Ser. Mat.} \textbf{19} (1955), no.~1, 11--16
+(in Russian).
+
+\bibitem[SX]{SX}
+Qixiang Shen and Ping Xi,
+The fourth moment of character sums,
+\href{https://arxiv.org/abs/2612.46657v1}{arXiv:2612.46657v1}, 29 December 2026.
+
+\bibitem[St]{Step}
+S.~A. Stepanov,
+\href{https://doi.org/10.1070/IM1969v003n05ABEH000834}{On the number of points of a hyperelliptic curve over a finite prime field},
+\emph{Math. USSR-Izv.} \textbf{3} (1969), no.~5, 1103--1114.
+
+\bibitem[SdZ]{SdZ}
+S.~Stevens and F.~de Zeeuw,
+\href{https://doi.org/10.1112/blms.12077}{An improved point-line incidence bound over arbitrary fields},
+\emph{Bull. Lond. Math. Soc.} \textbf{49} (2017), no.~5, 842--858.
+
+\bibitem[W]{Weil}
+A.~Weil,
+\href{https://doi.org/10.1073/pnas.34.5.204}{On some exponential sums},
+\emph{Proc. Natl. Acad. Sci. USA} \textbf{34} (1948), no.~5, 204--207.
+
+\bibitem[Z20]{Zahl20}
+J.~Zahl,
+\href{https://doi.org/10.1017/S096354831900035X}{Counting higher order tangencies for plane curves},
+\emph{Combin. Probab. Comput.} \textbf{29} (2020), no.~2, 310--317.
+
+\end{thebibliography}
+\end{document}

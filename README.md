@@ -9,7 +9,7 @@ Sole corresponding author: [Qian Peng](mailto:qianpeng@student.unimelb.edu.au)
 
 Write $e(t)=\exp(2\pi i t)$ and extend Dirichlet characters by zero off the units.
 
-- **Prime powers below the quarter power (Theorem 1, Corollaries 1.1–1.2).** For every prime power $q=p^j$ with $j\ge 3$ and every fixed degree $d\ge 1$, polynomially twisted sums of nonprincipal Dirichlet characters modulo $q$ achieve a power saving on every interval of length $N\ge q^{1/4 - 3\cdot 10^{-6}}$, uniformly in the character and the real degree-$\le d$ phase polynomial $P$. Without a twist the saving is at least $q^{2\cdot 10^{-15}}$ even for induced characters. At prime cubes $q=p^3$, every length exponent strictly above $14/57$ is admissible.
+- **Prime powers $q=p^j$ ($j\ge 3$) below the quarter power (Theorem 1, Corollaries 1.1–1.2).** For every prime power $q=p^j$ with $j\ge 3$ and every fixed degree $d\ge 1$, polynomially twisted sums of nonprincipal Dirichlet characters $\chi$ modulo $q$ achieve a power saving in the conductor $f=\operatorname{cond}(\chi)$ on every interval of length $N\ge q^{1/4 - 3\cdot 10^{-6}}$, uniformly in the phase coefficients of real polynomials $P$ of degree at most $d$. Without a twist the saving is at least $q^{2\cdot 10^{-15}}$ in $q$ even for induced characters. At prime cubes $q=p^3$, every length exponent strictly above $14/57$ is admissible.
 - **Arbitrary moduli with polynomial twists (Theorem 2).** For every modulus $q>1$, every primitive character modulo $q$, fixed $d\ge 1$, and fixed $\varepsilon>0$, the same twisted sums satisfy a uniform power saving on every interval of length $N\ge q^{1/4+\varepsilon}$.
 
 ## Lean 4 formalization

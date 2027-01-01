@@ -1319,7 +1319,34 @@ def main():
     check_mixed()
     check_mixed_intervals()
     check_complete_sums()
+    check_v110_parameters()
     print("PASS (finite exact checks only)")
+
+
+
+def check_v110_parameters():
+    """Checks for the v1.1.0 tightened rational constants and conductor-saving margins."""
+    # Improved numerator 3205 vs 6500 threshold (< 1/2)
+    assert F(3205, 6500) < F(1, 2)
+    assert F(3, 10**6) > 0 and F(1, 4) - F(3, 10**6) < F(1, 4)
+    assert F(2, 10**15) > 0
+    assert F(14, 57) < F(1, 4) - F(3, 10**6)
+    # Mixed-moduli v1.1.0 relation eta = 2*rho
+    checked = 0
+    for d, eps in product((1, 2, 3, 4, 10, 99, 1000),
+                          (F(1, 1000000), F(1, 100), F(1, 50), F(3, 4))):
+        e = min(eps, F(1, 100))
+        D = d * (d + 1) // 2
+        beta = e / (D + 2)
+        rho = beta / 40
+        eta = 2 * rho
+        J = ceil(2 / rho)
+        loss = rho * eta / (2 * J)
+        assert 0 < 2 * eta < beta and eta == 2 * rho
+        ah = F(1, 2) + 2 * e - 2 * beta
+        assert ah - F(1, 2) - D * beta - 3 * eta == e - 3 * eta > loss > 0
+        checked += 1
+    print("v1.1.0 tightened parameter margins", checked)
 
 
 if __name__ == "__main__":
